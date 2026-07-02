@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IS 340 · MIS · Chapter 1 — Business Information Systems in Your Career</title>
+<style>
+/* =====================================================================
+   IS 340 — Chapter 1 Live Demo Deck
+   Theme: BLUEBERRY #241571
+   Fixed 1280x720 canvas, scale-to-fit, zero dependencies, fully offline
+   ===================================================================== */
+
+:root{
+  --blueberry:#241571;
+  --blueberry-deep:#150A45;
+  --blueberry-mid:#2E1A8C;
+  --violet:#4B33C4;
+  --electric:#6C5CE7;
+  --lavender:#A99CF5;
+  --lavender-soft:#C7BDF8;
+  --mist:#EAE7FB;
+  --paper:#F6F5FC;
+  --paper-card:#FFFFFF;
+  --gold:#FFC24B;
+  --gold-deep:#F2A516;
+  --ink:#181233;
+  --ink-soft:#3A3360;
+  --slate:#6A6391;
+  --line:#E2DEF4;
+  --success:#23B585;
+  --alert:#FF6B6B;
+  --teal:#21C7C7;
+
+  --font-display:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-body:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:"SF Mono","Cascadia Code","JetBrains Mono","Consolas","Roboto Mono",ui-monospace,monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:#0C0726;
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ---- Viewport / Stage / Scale engine ---- */
+#viewport{
+  position:fixed;inset:0;
+  background:
+    radial-gradient(900px 600px at 18% -10%, rgba(108,92,231,0.25), transparent 60%),
+    radial-gradient(800px 600px at 110% 120%, rgba(255,194,75,0.10), transparent 55%),
+    #0C0726;
+  display:flex;align-items:center;justify-content:center;
+}
+#stage{
+  position:absolute;top:50%;left:50%;
+  width:1280px;height:720px;
+  transform:translate(-50%,-50%) scale(1);
+  transform-origin:center center;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 40px 120px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.05);
+  background:var(--paper);
+}
+
+/* ---- Slide framework ---- */
+.slide{
+  position:absolute;inset:0;
+  width:1280px;height:720px;
+  opacity:0;visibility:hidden;
+  background:var(--paper);
+  overflow:hidden;
+}
+.slide.active{opacity:1;visibility:visible;}
+.slide.active .anim{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;}
+.slide.active .anim.d1{animation-delay:.06s;}
+.slide.active .anim.d2{animation-delay:.14s;}
+.slide.active .anim.d3{animation-delay:.22s;}
+.slide.active .anim.d4{animation-delay:.30s;}
+.slide.active .anim.d5{animation-delay:.38s;}
+.slide.active .anim.d6{animation-delay:.46s;}
+@keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@media (prefers-reduced-motion:reduce){
+  .slide.active .anim{animation:none!important;}
+  .slide{transition:none!important;}
+}
+
+/* slide opacity transition only (visibility flips instantly -> no ghosting) */
+.slide{transition:opacity .34s ease;}
+
+/* ---- Shared inner pad ---- */
+.pad{position:absolute;inset:0;padding:62px 74px;}
+.pad-tight{position:absolute;inset:0;padding:48px 64px;}
+
+/* ---- Eyebrow / structural label ---- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--font-mono);font-size:13px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--violet);
+}
+.eyebrow .chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:30px;height:24px;padding:0 8px;border-radius:7px;
+  background:var(--blueberry);color:#fff;font-weight:700;letter-spacing:.06em;
+}
+.eyebrow.on-dark{color:var(--lavender);}
+.eyebrow.on-dark .chip{background:var(--gold);color:var(--blueberry-deep);}
+
+/* ---- Headlines ---- */
+.h1{font-family:var(--font-display);font-weight:800;color:var(--ink);
+    font-size:52px;line-height:1.04;letter-spacing:-.02em;}
+.h2{font-family:var(--font-display);font-weight:800;color:var(--ink);
+    font-size:40px;line-height:1.06;letter-spacing:-.015em;}
+.h3{font-family:var(--font-display);font-weight:700;color:var(--ink);
+    font-size:25px;line-height:1.12;letter-spacing:-.01em;}
+.accent-bar{width:64px;height:6px;border-radius:6px;background:var(--gold);margin:14px 0 0;}
+.lead{font-size:21px;line-height:1.5;color:var(--ink-soft);font-weight:400;}
+.body{font-size:17px;line-height:1.55;color:var(--ink-soft);}
+.muted{color:var(--slate);}
+.hl{color:var(--violet);font-weight:700;}
+.hl-gold{color:var(--gold-deep);font-weight:700;}
+
+/* ---- Bullet list (position-based, avoids grid tag fragmentation) ---- */
+.blist{list-style:none;}
+.blist li{position:relative;padding:0 0 14px 30px;font-size:17.5px;line-height:1.5;color:var(--ink-soft);}
+.blist li::before{
+  content:"";position:absolute;left:2px;top:9px;width:10px;height:10px;border-radius:3px;
+  background:var(--electric);transform:rotate(45deg);
+}
+.blist li b{color:var(--ink);font-weight:700;}
+
+/* ---- Cards ---- */
+.card{
+  background:var(--paper-card);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;box-shadow:0 10px 26px rgba(36,21,113,0.06);
+}
+.card .kt{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);font-weight:600;}
+.card .kn{font-family:var(--font-display);font-weight:800;color:var(--ink);font-size:34px;line-height:1;margin-top:6px;}
+.card .kd{font-size:14.5px;color:var(--slate);margin-top:8px;line-height:1.45;}
+
+.grid{display:grid;gap:18px;}
+.g2{grid-template-columns:1fr 1fr;}
+.g3{grid-template-columns:1fr 1fr 1fr;}
+.g4{grid-template-columns:repeat(4,1fr);}
+
+/* ---- Pills / tags ---- */
+.tag{display:inline-block;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;
+     background:var(--mist);color:var(--violet);border:1px solid var(--line);}
+.tag.gold{background:rgba(255,194,75,0.16);color:var(--gold-deep);border-color:rgba(242,165,22,0.3);}
+
+/* =====================================================================
+   COVER
+   ===================================================================== */
+.cover{
+  background:
+    radial-gradient(700px 520px at 82% 12%, rgba(108,92,231,0.42), transparent 60%),
+    radial-gradient(640px 520px at 8% 96%, rgba(255,194,75,0.16), transparent 55%),
+    linear-gradient(135deg,#150A45 0%, #241571 52%, #2E1A8C 100%);
+}
+.cover .dotgrid,.dark-bg .dotgrid{
+  position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,0.07) 1.4px, transparent 1.4px);
+  background-size:30px 30px;mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.2));
+}
+.cover .crail{position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(180deg,var(--gold),var(--electric));}
+
+/* =====================================================================
+   SECTION DIVIDER
+   ===================================================================== */
+.dark-bg{
+  background:
+    radial-gradient(620px 480px at 88% 8%, rgba(108,92,231,0.38), transparent 60%),
+    radial-gradient(560px 480px at -5% 100%, rgba(255,194,75,0.12), transparent 55%),
+    linear-gradient(135deg,#170B4D 0%, #241571 58%, #2E1A8C 100%);
+  color:#fff;
+}
+.dark-bg .h1,.dark-bg .h2,.dark-bg .h3{color:#fff;}
+.dark-bg .lead,.dark-bg .body{color:var(--lavender-soft);}
+.dark-bg .blist li{color:var(--lavender-soft);}
+.dark-bg .blist li b{color:#fff;}
+.dark-bg .blist li::before{background:var(--gold);}
+.bignum{font-family:var(--font-display);font-weight:800;font-size:150px;line-height:.9;
+        letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,0.32);}
+
+/* =====================================================================
+   TOOL FRAME (live demo)
+   ===================================================================== */
+.demo-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--blueberry-deep);background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+  padding:7px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(242,165,22,0.32);
+}
+.demo-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--blueberry-deep);
+  animation:pulse 1.4s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.7);}}
+.howto{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--slate);}
+.howto .k{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 9px;border-radius:6px;
+  background:var(--blueberry);color:#fff;font-weight:700;font-size:12px;}
+
+.demo-stage{
+  position:absolute;left:74px;right:74px;bottom:54px;top:170px;
+  background:linear-gradient(180deg,#FFFFFF, #FBFAFE);
+  border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 18px 50px rgba(36,21,113,0.10), inset 0 1px 0 #fff;
+  overflow:hidden;z-index:36;
+}
+.demo-stage.compact{top:150px;}
+
+/* generic interactive button */
+.btn{
+  font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;
+  border:none;border-radius:11px;padding:12px 20px;color:#fff;
+  background:linear-gradient(135deg,var(--electric),var(--violet));
+  box-shadow:0 8px 20px rgba(75,51,196,0.28);transition:transform .12s ease, box-shadow .12s ease, filter .12s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(75,51,196,0.36);filter:brightness(1.05);}
+.btn:active{transform:translateY(0);}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--blueberry-deep);box-shadow:0 8px 20px rgba(242,165,22,0.3);}
+.btn.ghost{background:#fff;color:var(--violet);border:1.5px solid var(--line);box-shadow:none;}
+.btn.ghost:hover{border-color:var(--electric);background:var(--mist);}
+.btn.sm{padding:9px 15px;font-size:13.5px;border-radius:9px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none;}
+
+/* toggle switch */
+.switch{position:relative;display:inline-flex;align-items:center;gap:0;background:var(--mist);
+  border-radius:999px;padding:5px;border:1px solid var(--line);}
+.switch button{border:none;background:transparent;cursor:pointer;font-weight:700;font-size:14px;
+  padding:10px 22px;border-radius:999px;color:var(--slate);transition:all .2s;font-family:var(--font-body);}
+.switch button.on{background:var(--blueberry);color:#fff;box-shadow:0 6px 16px rgba(36,21,113,0.28);}
+
+/* =====================================================================
+   NAV CHROME
+   ===================================================================== */
+#nav{position:absolute;left:0;right:0;bottom:0;height:0;z-index:40;pointer-events:none;}
+#progress{position:absolute;left:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--electric));width:0%;
+  transition:width .34s ease;border-radius:0 3px 3px 0;}
+.zone{position:absolute;top:0;bottom:0;width:16%;cursor:pointer;pointer-events:auto;z-index:30;}
+.zone.left{left:0;}
+.zone.right{right:0;}
+
+#counter{position:absolute;right:18px;bottom:14px;z-index:41;pointer-events:auto;
+  font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--slate);
+  background:rgba(255,255,255,0.82);backdrop-filter:blur(6px);border:1px solid var(--line);
+  border-radius:999px;padding:6px 13px;letter-spacing:.06em;}
+.dark-bg ~ #counter{}
+
+#arrows{position:absolute;left:18px;bottom:12px;z-index:41;display:flex;gap:8px;pointer-events:auto;}
+.navbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,0.82);
+  backdrop-filter:blur(6px);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--violet);font-size:16px;font-weight:700;transition:all .15s;}
+.navbtn:hover{background:var(--blueberry);color:#fff;border-color:var(--blueberry);}
+
+/* keyboard hint that fades */
+#khint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:41;
+  font-family:var(--font-mono);font-size:11.5px;color:var(--slate);
+  background:rgba(255,255,255,0.78);border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  display:flex;align-items:center;gap:8px;transition:opacity .5s;letter-spacing:.04em;}
+#khint .k{display:inline-flex;align-items:center;justify-content:center;height:18px;min-width:18px;padding:0 5px;
+  border-radius:5px;background:var(--blueberry);color:#fff;font-size:10px;font-weight:700;}
+
+/* scrollbar styling inside tools */
+.scrollable{overflow:auto;}
+.scrollable::-webkit-scrollbar{width:9px;height:9px;}
+.scrollable::-webkit-scrollbar-thumb{background:var(--lavender);border-radius:6px;}
+.scrollable::-webkit-scrollbar-track{background:transparent;}
+
+/* small helpers */
+.row{display:flex;}
+.col{display:flex;flex-direction:column;}
+.between{justify-content:space-between;}
+.center{align-items:center;}
+.wrap{flex-wrap:wrap;}
+.gap8{gap:8px;}.gap12{gap:12px;}.gap16{gap:16px;}.gap20{gap:20px;}.gap24{gap:24px;}
+.mt8{margin-top:8px;}.mt12{margin-top:12px;}.mt16{margin-top:16px;}.mt20{margin-top:20px;}.mt24{margin-top:24px;}.mt32{margin-top:32px;}
+.fill{flex:1;}
+/* ===== TOOL: PCL Before/After ===== */
+.pcl-wrap{position:absolute;inset:0;padding:26px 30px;display:flex;flex-direction:column;}
+.pcl-top{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.pcl-title{font-family:var(--font-display);font-weight:800;font-size:21px;color:var(--ink);}
+.pcl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px;flex:1;}
+.pcl-metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;display:flex;flex-direction:column;
+  box-shadow:0 8px 20px rgba(36,21,113,0.05);position:relative;overflow:hidden;transition:transform .3s;}
+.pcl-metric .ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;
+  background:var(--mist);margin-bottom:10px;}
+.pcl-metric .lab{font-size:13px;font-weight:700;color:var(--slate);letter-spacing:.01em;line-height:1.3;}
+.pcl-metric .val{font-family:var(--font-display);font-weight:800;font-size:23px;line-height:1.1;margin-top:8px;transition:color .3s;}
+.pcl-metric .sub{font-size:12.5px;color:var(--slate);margin-top:6px;line-height:1.4;}
+.pcl-metric .bar{height:8px;border-radius:6px;background:var(--mist);margin-top:auto;overflow:hidden;}
+.pcl-metric .bar i{display:block;height:100%;border-radius:6px;transition:width .6s cubic-bezier(.2,.7,.2,1), background .3s;}
+.pcl-paper .val{color:var(--alert);}
+.pcl-digital .val{color:var(--success);}
+.pcl-foot{margin-top:16px;background:linear-gradient(135deg,rgba(108,92,231,0.08),rgba(255,194,75,0.08));
+  border:1px solid var(--line);border-radius:12px;padding:13px 18px;font-size:15px;color:var(--ink-soft);min-height:52px;display:flex;align-items:center;}
+.pcl-foot b{color:var(--violet);}
+
+/* ===== TOOL: Globalization ===== */
+.glob-wrap{position:absolute;inset:0;padding:26px 30px;display:flex;flex-direction:column;}
+.glob-head{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.glob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;flex:1;}
+.glob-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:0 8px 20px rgba(36,21,113,0.05);transition:transform .15s, box-shadow .15s, border-color .15s;display:flex;flex-direction:column;}
+.glob-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(36,21,113,0.12);border-color:var(--electric);}
+.glob-card.lit{border-color:var(--gold-deep);background:linear-gradient(180deg,#fff,#FFFBF2);}
+.glob-card .gt{font-size:13px;font-weight:700;color:var(--slate);letter-spacing:.02em;}
+.glob-card .gv{font-family:var(--font-display);font-weight:800;font-size:46px;line-height:1;margin:10px 0 6px;color:var(--blueberry);
+  font-variant-numeric:tabular-nums;}
+.glob-card.lit .gv{color:var(--gold-deep);}
+.glob-card .gd{font-size:13px;color:var(--slate);line-height:1.45;margin-top:auto;}
+.glob-card .tapme{position:absolute;top:14px;right:14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;
+  color:var(--lavender);text-transform:uppercase;transition:opacity .2s;}
+.glob-card.lit .tapme{opacity:0;}
+
+/* ===== TOOL: Six Objectives ===== */
+.obj-wrap{position:absolute;inset:0;display:flex;}
+.obj-rail{width:300px;background:linear-gradient(180deg,#FBFAFE,#F4F2FC);border-right:1px solid var(--line);
+  padding:22px 18px;display:flex;flex-direction:column;gap:9px;overflow:auto;}
+.obj-btn{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:11px 13px;cursor:pointer;transition:all .15s;font-family:var(--font-body);}
+.obj-btn:hover{border-color:var(--electric);transform:translateX(3px);}
+.obj-btn.on{background:var(--blueberry);border-color:var(--blueberry);box-shadow:0 8px 18px rgba(36,21,113,0.25);}
+.obj-btn .n{width:30px;height:30px;border-radius:9px;background:var(--mist);color:var(--violet);font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;font-family:var(--font-display);}
+.obj-btn.on .n{background:var(--gold);color:var(--blueberry-deep);}
+.obj-btn .t{font-size:14px;font-weight:700;color:var(--ink);line-height:1.2;}
+.obj-btn.on .t{color:#fff;}
+.obj-detail{flex:1;padding:30px 34px;display:flex;flex-direction:column;overflow:auto;}
+.obj-detail .oh{font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;}
+.obj-detail .od{font-size:17px;color:var(--ink-soft);line-height:1.55;margin-top:12px;max-width:640px;}
+.obj-ex{margin-top:20px;background:linear-gradient(135deg,rgba(108,92,231,0.07),rgba(255,194,75,0.06));
+  border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
+.obj-ex .exh{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);font-weight:700;}
+.obj-ex .exco{font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--blueberry);margin-top:6px;}
+.obj-ex .exd{font-size:15px;color:var(--ink-soft);line-height:1.5;margin-top:8px;}
+.obj-stat{display:inline-flex;align-items:baseline;gap:8px;margin-top:14px;}
+.obj-stat .num{font-family:var(--font-display);font-weight:800;font-size:32px;color:var(--gold-deep);}
+.obj-stat .cap{font-size:13px;color:var(--slate);}
+
+/* ===== TOOL: Data -> Information ===== */
+.dx-wrap{position:absolute;inset:0;padding:24px 28px;display:flex;flex-direction:column;}
+.dx-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.dx-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.dx-sel{font-family:var(--font-body);font-size:13.5px;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid var(--line);
+  border-radius:9px;padding:9px 12px;cursor:pointer;}
+.dx-main{display:grid;grid-template-columns:1fr 64px 1fr;gap:0;flex:1;margin-top:16px;align-items:stretch;}
+.dx-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;display:flex;flex-direction:column;overflow:hidden;}
+.dx-panel .ph{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:8px;}
+.dx-data .ph{color:var(--slate);}
+.dx-info .ph{color:var(--success);}
+.dx-rows{margin-top:10px;overflow:auto;flex:1;font-family:var(--font-mono);font-size:12.5px;}
+.dx-row{display:grid;grid-template-columns:46px 1fr 58px;gap:6px;padding:6px 8px;border-radius:7px;align-items:center;}
+.dx-row.h{color:var(--slate);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;}
+.dx-row.lit{background:rgba(255,194,75,0.22);}
+.dx-row .c1{color:var(--violet);font-weight:700;}
+.dx-row .c2{color:var(--ink);}
+.dx-row .c3{color:var(--slate);text-align:right;}
+.dx-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--electric);}
+.dx-arrow .ar{font-size:30px;font-weight:800;animation:slideR 1.3s ease-in-out infinite;}
+@keyframes slideR{0%,100%{transform:translateX(-4px);opacity:.5;}50%{transform:translateX(4px);opacity:1;}}
+.dx-arrow .pl{font-family:var(--font-mono);font-size:10px;color:var(--slate);writing-mode:vertical-rl;letter-spacing:.1em;margin-top:8px;text-transform:uppercase;}
+.dx-info-body{margin-top:8px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;}
+.dx-result{opacity:0;transform:translateY(8px);transition:all .4s;}
+.dx-result.show{opacity:1;transform:translateY(0);}
+.dx-bigstat{background:linear-gradient(135deg,rgba(35,181,133,0.10),rgba(255,194,75,0.08));border:1px solid var(--line);border-radius:13px;padding:16px 18px;}
+.dx-bigstat .bl{font-size:13px;color:var(--slate);font-weight:600;}
+.dx-bigstat .bn{font-family:var(--font-display);font-weight:800;font-size:34px;color:var(--success);margin-top:4px;font-variant-numeric:tabular-nums;}
+.dx-empty{text-align:center;color:var(--slate);font-size:14px;padding:30px 10px;}
+.dx-empty .em{font-size:34px;margin-bottom:10px;opacity:.5;}
+/* ===== TOOL: IPO + Feedback Simulator ===== */
+.ipo-wrap{position:absolute;inset:0;padding:24px 30px;display:flex;flex-direction:column;}
+.ipo-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ipo-track{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr;align-items:center;flex:1;margin-top:14px;}
+.ipo-stage{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;height:230px;display:flex;flex-direction:column;
+  transition:border-color .3s, box-shadow .3s, transform .3s;position:relative;overflow:hidden;}
+.ipo-stage.active{border-color:var(--electric);box-shadow:0 14px 32px rgba(108,92,231,0.22);transform:translateY(-3px);}
+.ipo-stage.done{border-color:var(--success);}
+.ipo-stage .sh{display:flex;align-items:center;gap:9px;}
+.ipo-stage .si{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--mist);transition:background .3s;}
+.ipo-stage.active .si{background:var(--electric);}
+.ipo-stage.done .si{background:var(--success);}
+.ipo-stage .st{font-family:var(--font-display);font-weight:800;font-size:16px;color:var(--ink);}
+.ipo-stage .scap{font-size:11.5px;color:var(--slate);margin-top:1px;}
+.ipo-stage .scon{margin-top:12px;flex:1;overflow:auto;font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+.ipo-stage .scon .item{padding:5px 9px;background:var(--paper);border-radius:7px;margin-bottom:5px;font-family:var(--font-mono);font-size:11.5px;
+  opacity:0;transform:translateX(-6px);}
+.ipo-stage .scon .item.in{opacity:1;transform:translateX(0);transition:all .3s;}
+.ipo-conn{display:flex;align-items:center;justify-content:center;color:var(--lavender);font-size:26px;font-weight:800;}
+.ipo-conn.flow{color:var(--gold-deep);animation:slideR 1s ease-in-out infinite;}
+.ipo-fb{margin-top:14px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(108,92,231,0.06),rgba(33,199,199,0.06));
+  border:1px dashed var(--lavender);border-radius:12px;padding:11px 16px;font-size:14px;color:var(--ink-soft);transition:all .3s;min-height:50px;}
+.ipo-fb.on{border-color:var(--teal);border-style:solid;background:linear-gradient(135deg,rgba(33,199,199,0.12),rgba(108,92,231,0.08));}
+.ipo-fb .fbi{font-size:20px;}
+.ipo-fb b{color:var(--violet);}
+
+/* ===== TOOL: People-Org-Tech Balancer ===== */
+.pot-wrap{position:absolute;inset:0;display:flex;}
+.pot-left{flex:1;padding:26px 30px;display:flex;flex-direction:column;}
+.pot-venn{flex:1;position:relative;margin-top:8px;}
+.pot-right{width:330px;background:linear-gradient(180deg,#FBFAFE,#F3F1FC);border-left:1px solid var(--line);padding:24px 22px;display:flex;flex-direction:column;}
+.pot-dim{border:1px solid var(--line);background:#fff;border-radius:13px;padding:14px 15px;margin-bottom:12px;cursor:pointer;transition:all .15s;}
+.pot-dim:hover{border-color:var(--electric);}
+.pot-dim.on{border-width:2px;}
+.pot-dim.p.on{border-color:#6C5CE7;background:linear-gradient(180deg,#fff,#F4F2FE);}
+.pot-dim.o.on{border-color:var(--gold-deep);background:linear-gradient(180deg,#fff,#FFFBF2);}
+.pot-dim.t.on{border-color:var(--teal);background:linear-gradient(180deg,#fff,#F0FCFC);}
+.pot-dim .dh{display:flex;align-items:center;gap:10px;}
+.pot-dim .dch{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:#fff;transition:all .15s;}
+.pot-dim.p.on .dch{background:#6C5CE7;border-color:#6C5CE7;}
+.pot-dim.o.on .dch{background:var(--gold-deep);border-color:var(--gold-deep);}
+.pot-dim.t.on .dch{background:var(--teal);border-color:var(--teal);}
+.pot-dim .dt{font-weight:800;font-size:15px;color:var(--ink);}
+.pot-dim .dd{font-size:12.5px;color:var(--slate);line-height:1.4;margin-top:7px;}
+.pot-status{margin-top:auto;border-radius:14px;padding:16px;text-align:center;transition:all .3s;border:1px solid var(--line);background:#fff;}
+.pot-status .ps-ic{font-size:30px;}
+.pot-status .ps-t{font-family:var(--font-display);font-weight:800;font-size:18px;margin-top:6px;color:var(--ink);}
+.pot-status .ps-d{font-size:13px;color:var(--slate);margin-top:5px;line-height:1.45;}
+.pot-status.win{background:linear-gradient(135deg,rgba(35,181,133,0.12),rgba(255,194,75,0.10));border-color:var(--success);}
+.pot-status.win .ps-t{color:var(--success);}
+.pot-circle{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  mix-blend-mode:multiply;transition:all .4s;opacity:.25;border:2px solid transparent;}
+.pot-circle .cl{font-weight:800;font-size:16px;text-align:center;line-height:1.1;}
+.pot-circle.lit{opacity:1;}
+.pot-cp{width:230px;height:230px;background:rgba(108,92,231,0.16);left:90px;top:18px;}
+.pot-cp.lit{background:rgba(108,92,231,0.42);border-color:#6C5CE7;}
+.pot-cp .cl{color:#4B33C4;}
+.pot-co{width:230px;height:230px;background:rgba(255,194,75,0.18);left:230px;top:18px;}
+.pot-co.lit{background:rgba(255,194,75,0.5);border-color:var(--gold-deep);}
+.pot-co .cl{color:#B5740A;}
+.pot-ct{width:230px;height:230px;background:rgba(33,199,199,0.16);left:160px;top:150px;}
+.pot-ct.lit{background:rgba(33,199,199,0.42);border-color:var(--teal);}
+.pot-ct .cl{color:#0E8A8A;}
+.pot-core{position:absolute;left:243px;top:138px;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--slate);text-align:center;line-height:1.05;
+  transition:all .4s;z-index:5;}
+.pot-core.win{background:var(--blueberry);color:#fff;border-color:var(--gold);box-shadow:0 0 0 6px rgba(255,194,75,0.3);transform:scale(1.12);}
+
+/* ===== TOOL: 4-Step Problem Solving ===== */
+.ps-wrap{position:absolute;inset:0;display:flex;flex-direction:column;padding:22px 28px;}
+.ps-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.ps-step{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 12px;display:flex;align-items:center;gap:10px;
+  opacity:.5;transition:all .3s;}
+.ps-step.active{opacity:1;border-color:var(--electric);box-shadow:0 8px 18px rgba(108,92,231,0.18);transform:translateY(-2px);}
+.ps-step.done{opacity:1;border-color:var(--success);}
+.ps-step .pn{width:28px;height:28px;border-radius:8px;background:var(--mist);color:var(--violet);font-weight:800;display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;font-family:var(--font-display);}
+.ps-step.active .pn{background:var(--electric);color:#fff;}
+.ps-step.done .pn{background:var(--success);color:#fff;}
+.ps-step .pl{font-size:13px;font-weight:700;color:var(--ink);line-height:1.15;}
+.ps-body{flex:1;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;overflow:auto;}
+.ps-scn{background:linear-gradient(135deg,rgba(36,21,113,0.05),rgba(108,92,231,0.05));border:1px solid var(--line);border-radius:12px;
+  padding:13px 16px;font-size:14.5px;color:var(--ink-soft);line-height:1.5;}
+.ps-scn b{color:var(--violet);}
+.ps-q{font-family:var(--font-display);font-weight:800;font-size:23px;color:var(--ink);margin-top:18px;line-height:1.15;}
+.ps-opts{display:flex;flex-direction:column;gap:11px;margin-top:16px;max-width:760px;}
+.ps-opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 18px;cursor:pointer;
+  font-family:var(--font-body);font-size:15px;color:var(--ink);transition:all .15s;line-height:1.4;display:flex;gap:12px;align-items:flex-start;}
+.ps-opt:hover{border-color:var(--electric);background:var(--mist);transform:translateX(3px);}
+.ps-opt .ol{width:26px;height:26px;border-radius:7px;background:var(--mist);color:var(--violet);font-weight:800;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:13px;}
+.ps-opt.correct{border-color:var(--success);background:rgba(35,181,133,0.08);}
+.ps-opt.correct .ol{background:var(--success);color:#fff;}
+.ps-opt.wrong{border-color:var(--alert);background:rgba(255,107,107,0.07);opacity:.7;}
+.ps-fb{margin-top:16px;border-radius:12px;padding:14px 18px;font-size:14.5px;line-height:1.5;opacity:0;transform:translateY(8px);transition:all .3s;display:none;}
+.ps-fb.show{opacity:1;transform:translateY(0);display:block;}
+.ps-fb.good{background:rgba(35,181,133,0.10);border:1px solid var(--success);color:#0c7a55;}
+.ps-fb.good b{color:#0a5c40;}
+.ps-fb.info{background:rgba(108,92,231,0.08);border:1px solid var(--lavender);color:var(--ink-soft);}
+.ps-done{text-align:center;padding:18px;}
+.ps-done .pd-ic{font-size:46px;}
+.ps-done .pd-t{font-family:var(--font-display);font-weight:800;font-size:26px;color:var(--ink);margin-top:8px;}
+.ps-done .pd-d{font-size:15px;color:var(--ink-soft);max-width:560px;margin:10px auto 0;line-height:1.55;}
+
+/* ===== TOOL: Career Explorer ===== */
+.car-wrap{position:absolute;inset:0;display:flex;}
+.car-left{flex:1;padding:24px 26px;display:flex;flex-direction:column;}
+.car-chart{flex:1;display:flex;flex-direction:column;justify-content:center;gap:13px;margin-top:6px;}
+.car-rowb{cursor:pointer;display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px;transition:transform .12s;}
+.car-rowb:hover{transform:translateX(3px);}
+.car-rowb .cname{font-size:14px;font-weight:700;color:var(--ink);text-align:right;}
+.car-rowb.on .cname{color:var(--violet);}
+.car-track{height:34px;background:var(--mist);border-radius:9px;position:relative;overflow:hidden;}
+.car-fillb{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--electric),var(--violet));width:0;
+  transition:width .7s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:12px;
+  color:#fff;font-weight:800;font-size:14px;font-family:var(--font-display);}
+.car-rowb.on .car-fillb{background:linear-gradient(90deg,var(--gold),var(--gold-deep));color:var(--blueberry-deep);}
+.car-right{width:340px;background:linear-gradient(180deg,#FBFAFE,#F3F1FC);border-left:1px solid var(--line);padding:26px 24px;display:flex;flex-direction:column;}
+.car-right .crh{font-family:var(--font-display);font-weight:800;font-size:24px;color:var(--ink);}
+.car-mini{display:flex;gap:12px;margin-top:16px;}
+.car-mc{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;}
+.car-mc .mn{font-family:var(--font-display);font-weight:800;font-size:24px;color:var(--blueberry);font-variant-numeric:tabular-nums;}
+.car-mc .ml{font-size:11px;color:var(--slate);margin-top:3px;letter-spacing:.02em;line-height:1.25;}
+.car-skill{margin-top:18px;}
+.car-skill .csh{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);font-weight:700;margin-bottom:10px;}
+.car-skill .csd{font-size:14px;color:var(--ink-soft);line-height:1.55;}
+/* ===== TOOL: AI & Jobs ===== */
+.aij-wrap{position:absolute;inset:0;padding:24px 30px;display:flex;flex-direction:column;}
+.aij-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.aij-body{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;}
+.aij-col{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;overflow:auto;
+  transition:transform .3s, box-shadow .3s;}
+.aij-col.lit{transform:translateY(-2px);box-shadow:0 16px 36px rgba(36,21,113,0.12);}
+.aij-col .ach{display:flex;align-items:center;gap:10px;}
+.aij-col .aci{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;}
+.aij-worry .aci{background:rgba(255,107,107,0.14);}
+.aij-hope .aci{background:rgba(35,181,133,0.14);}
+.aij-col .act{font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--ink);}
+.aij-col .acs{font-size:12px;color:var(--slate);}
+.aij-find{margin-top:14px;padding:12px 14px;border-radius:11px;background:var(--paper);border:1px solid var(--line);}
+.aij-find .src{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);font-weight:700;}
+.aij-find .fig{font-family:var(--font-display);font-weight:800;font-size:26px;color:var(--blueberry);margin:3px 0;font-variant-numeric:tabular-nums;}
+.aij-hope .aij-find .fig{color:var(--success);}
+.aij-worry .aij-find .fig{color:var(--alert);}
+.aij-find .ftx{font-size:13px;color:var(--ink-soft);line-height:1.45;}
+.aij-take{margin-top:14px;background:linear-gradient(135deg,rgba(108,92,231,0.07),rgba(255,194,75,0.06));border:1px solid var(--line);
+  border-radius:13px;padding:14px 18px;font-size:15px;color:var(--ink-soft);line-height:1.55;}
+.aij-take b{color:var(--violet);}
+
+/* ===== TOOL: UPS Tracking ===== */
+.ups-wrap{position:absolute;inset:0;padding:22px 28px;display:flex;flex-direction:column;}
+.ups-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ups-track{position:relative;flex:1;margin-top:14px;display:flex;flex-direction:column;}
+.ups-line{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px;flex:1;}
+.ups-node{background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 11px;display:flex;flex-direction:column;align-items:center;
+  text-align:center;transition:all .35s;position:relative;}
+.ups-node .ui{width:46px;height:46px;border-radius:13px;background:var(--mist);display:flex;align-items:center;justify-content:center;font-size:22px;
+  transition:all .35s;margin-bottom:9px;}
+.ups-node .ut{font-size:13px;font-weight:800;color:var(--ink);line-height:1.15;}
+.ups-node .ud{font-size:11px;color:var(--slate);line-height:1.35;margin-top:5px;}
+.ups-node.active{border-color:var(--gold-deep);box-shadow:0 12px 26px rgba(242,165,22,0.25);transform:translateY(-4px);}
+.ups-node.active .ui{background:linear-gradient(135deg,var(--gold),var(--gold-deep));}
+.ups-node.passed{border-color:var(--success);}
+.ups-node.passed .ui{background:var(--success);}
+.ups-node .chk{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--success);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;opacity:0;transition:opacity .3s;}
+.ups-node.passed .chk{opacity:1;}
+.ups-pkg{position:absolute;top:-2px;font-size:26px;transition:left .55s cubic-bezier(.4,.1,.3,1);z-index:10;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.2));}
+.ups-status{margin-top:14px;background:var(--blueberry);border-radius:13px;padding:14px 20px;display:flex;align-items:center;gap:14px;min-height:58px;
+  box-shadow:0 10px 24px rgba(36,21,113,0.2);}
+.ups-status .stled{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 1.2s infinite;}
+.ups-status .sttx{color:#fff;font-size:15px;font-weight:600;line-height:1.4;}
+.ups-status .sttx b{color:var(--gold);}
+.ups-status.done .stled{background:var(--success);box-shadow:0 0 10px var(--success);animation:none;}
+
+/* ===== TOOL: Quiz ===== */
+.quiz-wrap{position:absolute;inset:0;padding:26px 36px;display:flex;flex-direction:column;}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.quiz-prog{display:flex;gap:6px;}
+.quiz-pdot{width:30px;height:6px;border-radius:4px;background:var(--line);transition:background .3s;}
+.quiz-pdot.done{background:var(--success);}
+.quiz-pdot.cur{background:var(--gold-deep);}
+.quiz-pdot.wrongd{background:var(--alert);}
+.quiz-body{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.quiz-qn{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);font-weight:700;}
+.quiz-q{font-family:var(--font-display);font-weight:800;font-size:27px;color:var(--ink);margin-top:10px;line-height:1.18;max-width:880px;}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:24px;}
+.quiz-opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:16px 18px;cursor:pointer;
+  font-family:var(--font-body);font-size:15.5px;color:var(--ink);transition:all .15s;display:flex;gap:13px;align-items:center;line-height:1.35;}
+.quiz-opt:hover{border-color:var(--electric);background:var(--mist);transform:translateY(-2px);}
+.quiz-opt .ql{width:30px;height:30px;border-radius:8px;background:var(--mist);color:var(--violet);font-weight:800;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-family:var(--font-display);}
+.quiz-opt.correct{border-color:var(--success);background:rgba(35,181,133,0.10);}
+.quiz-opt.correct .ql{background:var(--success);color:#fff;}
+.quiz-opt.wrong{border-color:var(--alert);background:rgba(255,107,107,0.08);}
+.quiz-opt.wrong .ql{background:var(--alert);color:#fff;}
+.quiz-opt.dim{opacity:.5;}
+.quiz-exp{margin-top:18px;background:rgba(108,92,231,0.07);border:1px solid var(--lavender);border-radius:12px;padding:14px 18px;
+  font-size:14.5px;color:var(--ink-soft);line-height:1.5;opacity:0;transition:opacity .3s;display:none;}
+.quiz-exp.show{opacity:1;display:block;}
+.quiz-exp b{color:var(--violet);}
+.quiz-foot{display:flex;align-items:center;justify-content:space-between;margin-top:20px;min-height:48px;}
+.quiz-score{font-size:15px;color:var(--slate);font-weight:600;}
+.quiz-score b{color:var(--violet);font-size:18px;}
+/* result screen */
+.quiz-result{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;
+  background:linear-gradient(180deg,#fff,#FBFAFE);opacity:0;visibility:hidden;transition:opacity .4s;}
+.quiz-result.show{opacity:1;visibility:visible;}
+.quiz-ring{width:160px;height:160px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:conic-gradient(var(--success) 0deg, var(--mist) 0deg);transition:background 1s;position:relative;}
+.quiz-ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff;}
+.quiz-ring .rn{position:relative;z-index:2;font-family:var(--font-display);font-weight:800;font-size:48px;color:var(--ink);}
+.quiz-ring .rl{position:relative;z-index:2;font-size:13px;color:var(--slate);font-weight:600;}
+.quiz-rt{font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);margin-top:22px;}
+.quiz-rd{font-size:16px;color:var(--ink-soft);margin-top:10px;max-width:520px;line-height:1.55;}
+
+/* ===== misc shared inside tools ===== */
+.t-note{font-size:12.5px;color:var(--slate);font-style:italic;}
+.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--slate);}
+.legend .lk{display:inline-flex;align-items:center;gap:6px;}
+.legend .sw{width:13px;height:13px;border-radius:4px;}
+/* ===== shared content-slide helpers ===== */
+.tagx{font-family:var(--font-mono);font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--blueberry);background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px;}
+.lawrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;background:var(--mist);border-radius:10px;padding:10px 14px;}
+.lawname{font-size:13px;font-weight:700;color:var(--ink);}
+.lawval{font-size:12.5px;color:var(--ink-soft);text-align:right;}
+.defn{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 12px 30px -22px rgba(20,10,69,.5);}
+.defn-h{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--ink);}
+.defn-h .ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;}
+.defn-b{font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin-top:12px;}
+.qcard{background:var(--mist);border-left:3px solid var(--blueberry);border-radius:0 12px 12px 0;padding:15px 18px;}
+.qcard .qn{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--blueberry);letter-spacing:.05em;}
+.qcard .qx{font-size:14px;color:var(--ink);margin-top:6px;line-height:1.5;}
+.flowbox{flex:1;background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 14px;text-align:center;box-shadow:0 10px 26px -22px rgba(20,10,69,.5);}
+.flowbox .fi{font-size:26px;}
+.flowbox .ft{font-family:var(--font-display);font-weight:800;font-size:16px;color:var(--ink);margin-top:6px;}
+.flowbox .fd{font-size:12px;color:var(--slate);margin-top:5px;line-height:1.4;}
+.flowarr{display:flex;align-items:center;color:var(--lavender);font-size:24px;font-weight:800;flex:0 0 auto;}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <!-- ============ SLIDE 1 · COVER ============ -->
+    <section class="slide active cover" id="s1">
+      <div class="crail"></div>
+      <div class="dotgrid"></div>
+      <div class="pad" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="eyebrow on-dark anim">IS 340 &nbsp;·&nbsp; Management Information Systems</div>
+        <div class="anim d1" style="margin-top:24px;">
+          <span style="font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--gold);background:rgba(255,194,75,0.12);border:1px solid rgba(255,194,75,0.35);padding:8px 16px;border-radius:999px;">CHAPTER 1</span>
+        </div>
+        <h1 class="anim d2" style="color:#fff;font-size:64px;font-weight:800;line-height:1.03;letter-spacing:-.025em;margin-top:22px;max-width:940px;">Business Information Systems in Your Career</h1>
+        <div class="accent-bar anim d2" style="background:var(--gold);width:90px;height:7px;margin-top:24px;"></div>
+        <div class="lead anim d3" style="color:var(--lavender-soft);margin-top:26px;max-width:700px;">A live, interactive walkthrough of the full chapter &mdash; every concept, the PCL &amp; UPS cases, and 11 hands-on demos you can run right inside the slides.</div>
+        <div class="anim d4" style="margin-top:40px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+          <div style="font-size:14px;color:var(--lavender);"><span style="color:#fff;font-weight:700;">Essentials of MIS</span> &nbsp;·&nbsp; 14th Edition</div>
+          <div style="width:5px;height:5px;border-radius:50%;background:var(--lavender);opacity:.6;"></div>
+          <div style="font-size:14px;color:var(--lavender);">Kenneth C. Laudon &nbsp;·&nbsp; Jane P. Laudon</div>
+        </div>
+      </div>
+      <div style="position:absolute;right:74px;bottom:46px;" class="anim d5">
+        <div style="display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12px;color:var(--lavender);letter-spacing:.05em;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);">&#9654;</span>
+          press &#8594; to begin
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 2 · LEARNING OBJECTIVES ============ -->
+    <section class="slide" id="s2">
+      <div class="pad">
+        <div class="eyebrow anim">Learning Objectives</div>
+        <div class="h2 anim d1" style="margin-top:16px;">What you'll be able to answer</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="col" style="margin-top:26px;gap:11px;">
+          <div class="card anim d2" style="display:flex;align-items:center;gap:20px;padding:15px 22px;">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:#fff;background:var(--blueberry);min-width:54px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;letter-spacing:.04em;">1-1</div>
+            <div style="font-size:17.5px;font-weight:600;color:var(--ink);">Why are information systems so essential for running and managing a business today?</div>
+          </div>
+          <div class="card anim d3" style="display:flex;align-items:center;gap:20px;padding:15px 22px;">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:#fff;background:var(--blueberry);min-width:54px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;letter-spacing:.04em;">1-2</div>
+            <div style="font-size:17.5px;font-weight:600;color:var(--ink);">What exactly is an information system? How does it work, and what are its people, organization, and technology components?</div>
+          </div>
+          <div class="card anim d4" style="display:flex;align-items:center;gap:20px;padding:15px 22px;">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:#fff;background:var(--blueberry);min-width:54px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;letter-spacing:.04em;">1-3</div>
+            <div style="font-size:17.5px;font-weight:600;color:var(--ink);">How does a four-step method for business problem solving help solve information&#8211;system problems?</div>
+          </div>
+          <div class="card anim d5" style="display:flex;align-items:center;gap:20px;padding:15px 22px;">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:#fff;background:var(--blueberry);min-width:54px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;letter-spacing:.04em;">1-4</div>
+            <div style="font-size:17.5px;font-weight:600;color:var(--ink);">What information systems skills and knowledge are essential for business careers?</div>
+          </div>
+          <div class="card anim d6" style="display:flex;align-items:center;gap:20px;padding:15px 22px;">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:#fff;background:var(--blueberry);min-width:54px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;letter-spacing:.04em;">1-5</div>
+            <div style="font-size:17.5px;font-weight:600;color:var(--ink);">How will MIS help my career?</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 3 · ROADMAP ============ -->
+    <section class="slide" id="s3">
+      <div class="pad">
+        <div class="eyebrow anim">How this deck works</div>
+        <div class="h2 anim d1" style="margin-top:16px;">Read it, then <span style="color:var(--violet);">run it</span></div>
+        <div class="accent-bar anim d1"></div>
+        <div class="lead anim d2" style="margin-top:20px;max-width:820px;">This isn't just slides. Scattered through the chapter are <b style="color:var(--ink);">11 live mini-apps</b> &mdash; no coding, no setup. Just click. Each one turns a Chapter 1 idea into something you can see and play with.</div>
+        <div class="grid g3 anim d3" style="margin-top:30px;">
+          <div class="card" style="padding:20px 22px;">
+            <div style="font-size:26px;">&#129513;</div>
+            <div class="h3" style="font-size:19px;margin-top:10px;">The concepts</div>
+            <div class="body" style="margin-top:8px;font-size:15px;">Six business objectives, what an IS is, data vs. information, the people&#8211;organization&#8211;technology lens.</div>
+          </div>
+          <div class="card" style="padding:20px 22px;">
+            <div style="font-size:26px;">&#127970;</div>
+            <div class="h3" style="font-size:19px;margin-top:10px;">The cases</div>
+            <div class="body" style="margin-top:8px;font-size:15px;">PCL Construction as a digital firm, and UPS competing globally with information technology &mdash; before and after automation.</div>
+          </div>
+          <div class="card" style="padding:20px 22px;">
+            <div style="font-size:26px;">&#128640;</div>
+            <div class="h3" style="font-size:19px;margin-top:10px;">The demos</div>
+            <div class="body" style="margin-top:8px;font-size:15px;">Look for the gold <span class="tag gold" style="padding:3px 9px;font-size:11px;">LIVE DEMO</span> badge. That slide has an app you can run yourself.</div>
+          </div>
+        </div>
+        <div class="anim d4" style="margin-top:24px;background:linear-gradient(135deg,rgba(108,92,231,0.07),rgba(255,194,75,0.06));border:1px solid var(--line);border-radius:14px;padding:16px 22px;display:flex;align-items:center;gap:14px;">
+          <div style="font-size:22px;">&#128161;</div>
+          <div class="body" style="font-size:15.5px;color:var(--ink-soft);">Navigate with the <span class="hl">arrow keys</span>, the on-screen <span class="hl">&#8249; &#8250;</span> buttons, or by clicking the left / right edges of a slide.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 4 · SECTION DIVIDER: PCL ============ -->
+    <section class="slide dark-bg" id="s4">
+      <div class="dotgrid"></div>
+      <div class="pad" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="row center anim" style="gap:18px;">
+          <div class="bignum">00</div>
+          <div>
+            <div class="eyebrow on-dark">Opening Case</div>
+            <div style="font-family:var(--font-mono);font-size:13px;color:var(--lavender);margin-top:8px;letter-spacing:.05em;">The story that frames the whole chapter</div>
+          </div>
+        </div>
+        <h2 class="anim d2" style="font-size:50px;margin-top:30px;max-width:880px;">PCL Construction: The New Digital Firm</h2>
+        <div class="accent-bar anim d2" style="background:var(--gold);"></div>
+        <div class="lead anim d3" style="margin-top:22px;max-width:720px;">An industry built on paper &mdash; hundreds of drawings, fax machines, on-site trailers full of blueprints &mdash; reinvents itself with mobile devices and the cloud.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 5 · PCL STORY ============ -->
+    <section class="slide" id="s5">
+      <div class="pad">
+        <div class="eyebrow anim">Opening Case &nbsp;·&nbsp; PCL Construction</div>
+        <div class="h2 anim d1" style="margin-top:14px;">From filing cabinets to the cloud</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:24px;gap:22px;">
+          <div>
+            <div class="h3" style="font-size:18px;color:var(--alert);">&#128196; The old way</div>
+            <ul class="blist" style="margin-top:12px;">
+              <li>A large building needs <b>hundreds of drawings</b> that can change daily.</li>
+              <li>Up to <b>800 active projects</b> ran at once &mdash; documentation fell out of date.</li>
+              <li>Paper change forms took <b>30&ndash;40 days</b> to reach decision makers.</li>
+              <li>By then it was too late &mdash; decisions were made <b>&ldquo;from the gut.&rdquo;</b></li>
+            </ul>
+          </div>
+          <div>
+            <div class="h3" style="font-size:18px;color:var(--success);">&#128241; The new way</div>
+            <ul class="blist" style="margin-top:12px;">
+              <li>Crews use <b>smartphones, tablets, and touch-screen kiosks</b> on the job site.</li>
+              <li>Electronic plan rooms hold <b>digitized, always-updated blueprints</b>.</li>
+              <li><b>Project Document Controls (PDC)</b> shares one live set of files with everyone.</li>
+              <li><b>Microsoft Azure Cloud</b> hosts the apps and a real-time analytics dashboard.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid g4 anim d4" style="margin-top:22px;gap:16px;">
+          <div class="card" style="padding:16px 18px;"><div class="kt">Employees</div><div class="kn">4,400+</div><div class="kd">across the US, Canada &amp; Australia</div></div>
+          <div class="card" style="padding:16px 18px;"><div class="kt">Active projects</div><div class="kn">800</div><div class="kd">running simultaneously</div></div>
+          <div class="card" style="padding:16px 18px;"><div class="kt">Backup savings</div><div class="kn">80%</div><div class="kd">of data-backup cost, via Azure</div></div>
+          <div class="card" style="padding:16px 18px;"><div class="kt">HQ</div><div class="kn" style="font-size:22px;">Edmonton</div><div class="kd">US office in Denver, CO</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 6 · PCL POT FRAMEWORK ============ -->
+    <section class="slide" id="s6">
+      <div class="pad">
+        <div class="eyebrow anim">Opening Case &nbsp;·&nbsp; The Chapter Framework</div>
+        <div class="h2 anim d1" style="margin-top:14px;">How people, organization &amp; technology solve the problem</div>
+        <div class="accent-bar anim d1"></div>
+        <div style="margin-top:26px;display:grid;grid-template-columns:1fr 52px 1fr 52px 1fr;align-items:stretch;gap:0;" class="anim d2">
+          <div class="card" style="padding:18px 20px;display:flex;flex-direction:column;">
+            <div class="kt" style="color:var(--alert);">Business Challenges</div>
+            <ul class="blist" style="margin-top:12px;">
+              <li style="font-size:15px;padding-bottom:9px;">Widespread, distributed operations</li>
+              <li style="font-size:15px;padding-bottom:9px;">Paper-intensive processes</li>
+              <li style="font-size:15px;padding-bottom:9px;">Pressure to reduce costs</li>
+              <li style="font-size:15px;padding-bottom:0;">Need to improve service</li>
+            </ul>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;color:var(--lavender);font-size:28px;font-weight:800;">&#8594;</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="text-align:center;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);font-weight:700;">The Information System</div>
+            <div class="card" style="padding:12px 14px;border-color:var(--lavender);"><b style="color:#6C5CE7;font-size:13.5px;">PEOPLE</b><div style="font-size:13px;color:var(--ink-soft);margin-top:4px;line-height:1.35;">Revise job functions &amp; business processes</div></div>
+            <div class="card" style="padding:12px 14px;border-color:var(--gold-deep);"><b style="color:#B5740A;font-size:13.5px;">ORGANIZATION</b><div style="font-size:13px;color:var(--ink-soft);margin-top:4px;line-height:1.35;">Devise tech strategy; monitor projects</div></div>
+            <div class="card" style="padding:12px 14px;border-color:var(--teal);"><b style="color:#0E8A8A;font-size:13.5px;">TECHNOLOGY</b><div style="font-size:13px;color:var(--ink-soft);margin-top:4px;line-height:1.35;">Mobile devices, kiosks, Azure Cloud, virtual design, analytics dashboard</div></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;color:var(--lavender);font-size:28px;font-weight:800;">&#8594;</div>
+          <div class="card" style="padding:18px 20px;display:flex;flex-direction:column;background:linear-gradient(180deg,#fff,#F6FCF9);border-color:var(--success);">
+            <div class="kt" style="color:var(--success);">Business Solutions</div>
+            <ul class="blist" style="margin-top:12px;">
+              <li style="font-size:15px;padding-bottom:9px;">Plans revised in real time</li>
+              <li style="font-size:15px;padding-bottom:9px;">Conflicts caught early</li>
+              <li style="font-size:15px;padding-bottom:9px;">Lower costs</li>
+              <li style="font-size:15px;padding-bottom:0;">Projects on schedule &amp; budget</li>
+            </ul>
+          </div>
+        </div>
+        <div class="anim d4" style="margin-top:22px;text-align:center;font-size:15px;color:var(--slate);font-style:italic;">Every chapter opens with this same diagram &mdash; a starting point for analyzing any information system.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 7 · TOOL: PCL Before/After ============ -->
+    <section class="slide" id="s7">
+      <div style="position:absolute;left:74px;right:74px;top:48px;">
+        <div class="row between center anim">
+          <div class="demo-badge"><span class="dot"></span>Live Demo &nbsp;·&nbsp; Try it</div>
+          <div class="howto"><span class="k">CLICK</span> the switch to flip PCL between paper-based and digital</div>
+        </div>
+        <div class="anim d1" style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;margin-top:14px;">PCL: The Digital Firm, Before &amp; After</div>
+      </div>
+      <div class="demo-stage compact anim d2">
+        <div class="pcl-wrap">
+          <div class="pcl-top">
+            <div class="pcl-title">PCL Construction &mdash; operating model</div>
+            <div class="switch" id="pclSwitch">
+              <button data-mode="paper" class="on">&#128196; Paper-based</button>
+              <button data-mode="digital">&#9729;&#65039; Digital firm</button>
+            </div>
+          </div>
+          <div class="pcl-grid" id="pclGrid"></div>
+          <div class="pcl-foot" id="pclFoot"></div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ SLIDE 8 · DIVIDER 1-1 ============ -->
+    <section class="slide dark-bg" id="s8">
+      <div class="dotgrid"></div>
+      <div class="pad" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="row center anim" style="gap:18px;">
+          <div class="bignum">01</div>
+          <div>
+            <div class="eyebrow on-dark"><span class="chip">1-1</span> Learning Objective</div>
+            <div style="font-family:var(--font-mono);font-size:13px;color:var(--lavender);margin-top:8px;letter-spacing:.05em;">The business case for information systems</div>
+          </div>
+        </div>
+        <h2 class="anim d2" style="font-size:46px;margin-top:30px;max-width:900px;">Why are information systems so essential for running a business today?</h2>
+        <div class="accent-bar anim d2" style="background:var(--gold);"></div>
+        <div class="lead anim d3" style="margin-top:22px;max-width:740px;">In many industries, survival is difficult without extensive use of information technology. Here's the world your future career steps into.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 9 · TRANSFORMING BUSINESS ============ -->
+    <section class="slide" id="s9">
+      <div class="pad">
+        <div class="eyebrow anim"><span class="chip">1-1</span> A new world of doing business</div>
+        <div class="h2 anim d1" style="margin-top:14px;">It's not business as usual anymore</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g4 anim d2" style="margin-top:24px;gap:16px;">
+          <div class="card"><div class="kt">US investment, 2018</div><div class="kn">$1T</div><div class="kd">in IS hardware, software &amp; telecom &mdash; about 33% of all US capital investment</div></div>
+          <div class="card"><div class="kt">People online</div><div class="kn">4.3B</div><div class="kd">worldwide &mdash; more than half the world's population</div></div>
+          <div class="card"><div class="kt">UPS packages, 2018</div><div class="kn">5B+</div><div class="kd">delivered; Amazon delivered more than UPS &amp; FedEx combined</div></div>
+          <div class="card"><div class="kt">Digital information</div><div class="kn">4.7<span style="font-size:18px;">ZB</span></div><div class="kd">4.7 trillion GB &mdash; roughly 60,000 Libraries of Congress</div></div>
+        </div>
+        <div class="grid g3 anim d4" style="margin-top:18px;gap:16px;">
+          <div class="card" style="background:linear-gradient(135deg,#fff,#FBF7FF);"><div class="kt">E-commerce &amp; web ads</div><div class="kn">$105B</div><div class="kd">spent in 2018, growing ~15% while traditional advertising stayed flat</div></div>
+          <div class="card" style="background:linear-gradient(135deg,#fff,#FBF7FF);"><div class="kt">Google ad revenue</div><div class="kn">$116B</div><div class="kd">in 2018; Facebook's ad revenue reached $55B the same year</div></div>
+          <div class="card" style="background:linear-gradient(135deg,#fff,#FBF7FF);"><div class="kt">Twitter users</div><div class="kn">325M</div><div class="kd">worldwide; 80% of Fortune 500 firms talk to customers there</div></div>
+        </div>
+        <div class="anim d5" style="margin-top:20px;font-size:16px;color:var(--ink-soft);font-style:italic;text-align:center;">No matter your major &mdash; finance, accounting, marketing, operations &mdash; <span class="hl">how, where, and how well you're paid will all be shaped by business information systems.</span></div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 10 · KEY CHALLENGES (TABLE 1.1) ============ -->
+    <section class="slide" id="s10">
+      <div class="pad">
+        <div class="eyebrow anim"><span class="chip">1-1</span> Key challenges in MIS &nbsp;·&nbsp; Table 1.1</div>
+        <div class="h2 anim d1" style="margin-top:14px;">What keeps managers up at night</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g3 anim d2" style="margin-top:24px;gap:18px;">
+          <div class="card" style="display:flex;flex-direction:column;">
+            <div class="tag" style="align-self:flex-start;">Technology</div>
+            <ul class="blist" style="margin-top:14px;">
+              <li style="font-size:15px;padding-bottom:10px;"><b>Cloud computing</b> &mdash; how much IT to move off-premises?</li>
+              <li style="font-size:15px;padding-bottom:10px;"><b>Big Data &amp; IoT</b> &mdash; can we analyze the flood of data?</li>
+              <li style="font-size:15px;padding-bottom:10px;"><b>Artificial intelligence</b> &mdash; where, and at what cost?</li>
+              <li style="font-size:15px;padding-bottom:0;"><b>Mobile platform</b> &mdash; 90%+ of users reach the web on phones</li>
+            </ul>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;">
+            <div class="tag gold" style="align-self:flex-start;">Management &amp; People</div>
+            <ul class="blist" style="margin-top:14px;">
+              <li style="font-size:15px;padding-bottom:10px;"><b>Return on investment</b> &mdash; what value do we actually get from IT?</li>
+              <li style="font-size:15px;padding-bottom:0;"><b>Online collaboration &amp; social networking</b> &mdash; which of Office 365, Zoom, Google Workspace and the rest should we standardize on?</li>
+            </ul>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;">
+            <div class="tag" style="align-self:flex-start;background:rgba(33,199,199,0.14);color:#0E8A8A;border-color:rgba(33,199,199,0.3);">Organizations</div>
+            <ul class="blist" style="margin-top:14px;">
+              <li style="font-size:15px;padding-bottom:10px;"><b>Security &amp; privacy</b> &mdash; is our data safe; are customers protected?</li>
+              <li style="font-size:15px;padding-bottom:10px;"><b>Social business</b> &mdash; real value, or just noise?</li>
+              <li style="font-size:15px;padding-bottom:0;"><b>Telework</b> &mdash; 43% of employed Americans now work remotely at least some of the time</li>
+            </ul>
+          </div>
+        </div>
+        <div class="anim d4" style="margin-top:22px;background:linear-gradient(135deg,rgba(108,92,231,0.07),rgba(255,194,75,0.06));border:1px solid var(--line);border-radius:14px;padding:15px 22px;font-size:15.5px;color:var(--ink-soft);">These challenges confront <b style="color:var(--ink);">all managers</b>, not just IT professionals &mdash; and they reappear throughout the whole course.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 11 · GLOBALIZATION ============ -->
+    <section class="slide" id="s11">
+      <div class="pad">
+        <div class="eyebrow anim"><span class="chip">1-1</span> Globalization &nbsp;·&nbsp; A flattened world</div>
+        <div class="h2 anim d1" style="margin-top:14px;">The Internet flattened the playing field</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:22px;gap:24px;align-items:start;">
+          <div class="card" style="background:linear-gradient(135deg,#150A45,#2E1A8C);border:none;color:#fff;padding:24px 26px;">
+            <div style="font-size:30px;">&#127758;</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:22px;margin-top:10px;">&ldquo;The World Is Flat&rdquo;</div>
+            <div style="font-size:15px;color:var(--lavender-soft);margin-top:10px;line-height:1.55;">In 2005, journalist <b style="color:#fff;">Thomas Friedman</b> argued the Internet and global communications erased many of the advantages of developed countries &mdash; nations now compete for jobs, markets, resources, and even ideas.</div>
+            <div style="margin-top:16px;font-size:14px;color:var(--lavender);">Communication between a Shanghai factory and an Amsterdam distribution center is now <b style="color:var(--gold);">instant and virtually free.</b></div>
+          </div>
+          <div>
+            <ul class="blist">
+              <li><b>~30%</b> of the US economy came from foreign trade in 2018 &mdash; in Europe and Asia it exceeds <b>50%</b>.</li>
+              <li>Half of Fortune 500 US firms earn nearly <b>50%</b> of revenue abroad; Intel earned <b>&gt;50%</b> of its revenue overseas.</li>
+              <li><b>80%</b> of toys sold in the US are made in China; <b>~90%</b> of PCs made in China use US Intel or AMD chips.</li>
+              <li>The US lost <b>~2.5M</b> manufacturing jobs to low-wage producers in 15 years &mdash; yet created <b>2.6M</b> new jobs in 2018.</li>
+            </ul>
+            <div style="margin-top:6px;background:rgba(255,194,75,0.12);border:1px solid rgba(242,165,22,0.3);border-radius:12px;padding:13px 16px;font-size:14.5px;color:var(--ink-soft);">Your challenge: build high-level skills that <b class="hl-gold">can't be outsourced.</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 12 · TOOL: Globalization ============ -->
+    <section class="slide" id="s12">
+      <div style="position:absolute;left:74px;right:74px;top:48px;">
+        <div class="row between center anim">
+          <div class="demo-badge"><span class="dot"></span>Live Demo &nbsp;·&nbsp; Try it</div>
+          <div class="howto"><span class="k">TAP</span> any card to reveal what globalization really looks like in numbers</div>
+        </div>
+        <div class="anim d1" style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;margin-top:14px;">The Flat World, by the Numbers</div>
+      </div>
+      <div class="demo-stage compact anim d2">
+        <div class="glob-wrap">
+          <div class="glob-head">
+            <div style="font-size:15px;color:var(--ink-soft);">A growing share of every advanced economy now depends on imports and exports. Tap a card to see the figure animate in.</div>
+            <div style="font-size:13px;color:var(--slate);font-weight:600;" id="globCount">0 / 6 revealed</div>
+          </div>
+          <div class="glob-grid" id="globGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 13 · SIX DRIVERS INTRO ============ -->
+    <section class="slide" id="s13">
+      <div class="pad">
+        <div class="eyebrow anim"><span class="chip">1-1</span> Business drivers of information systems</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Six reasons businesses invest so much in IS</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="lead anim d2" style="margin-top:18px;max-width:820px;">Firms pour money into information systems to achieve <b style="color:var(--ink);">six business objectives</b>. Achieve them, and you've usually built an advantage competitors can't match.</div>
+        <div class="grid g3 anim d3" style="margin-top:26px;gap:16px;">
+          <div class="card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;"><div style="font-family:var(--font-display);font-weight:800;color:#fff;background:var(--blueberry);width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;">1</div><div style="font-size:16px;font-weight:700;color:var(--ink);">Operational excellence</div></div>
+          <div class="card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;"><div style="font-family:var(--font-display);font-weight:800;color:#fff;background:var(--blueberry);width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;">2</div><div style="font-size:16px;font-weight:700;color:var(--ink);">New products, services &amp; business models</div></div>
+          <div class="card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;"><div style="font-family:var(--font-display);font-weight:800;color:#fff;background:var(--blueberry);width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;">3</div><div style="font-size:16px;font-weight:700;color:var(--ink);">Customer &amp; supplier intimacy</div></div>
+          <div class="card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;"><div style="font-family:var(--font-display);font-weight:800;color:#fff;background:var(--blueberry);width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;">4</div><div style="font-size:16px;font-weight:700;color:var(--ink);">Improved decision making</div></div>
+          <div class="card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;"><div style="font-family:var(--font-display);font-weight:800;color:#fff;background:var(--blueberry);width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;">5</div><div style="font-size:16px;font-weight:700;color:var(--ink);">Competitive advantage</div></div>
+          <div class="card" style="display:flex;align-items:center;gap:14px;padding:18px 20px;"><div style="font-family:var(--font-display);font-weight:800;color:#fff;background:var(--gold);color:var(--blueberry-deep);width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;">6</div><div style="font-size:16px;font-weight:700;color:var(--ink);">Survival</div></div>
+        </div>
+        <div class="anim d4" style="margin-top:22px;text-align:center;font-size:15px;color:var(--slate);font-style:italic;">Next: explore each one with a real company &mdash; in a live demo.</div>
+      </div>
+    </section>
+    <!-- ============ SLIDE 14 · OBJECTIVES 1&2 ============ -->
+    <section class="slide" id="s14">
+      <div class="pad">
+        <div class="eyebrow anim">Business Drivers &nbsp;·&nbsp; 1 &amp; 2 of 6</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Doing the everyday work better &mdash; and inventing new work</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:26px;gap:22px;">
+          <div class="card" style="padding:24px 26px;border-top:4px solid var(--blueberry);">
+            <div class="kt" style="color:var(--blueberry);">Driver 1</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:23px;color:var(--ink);margin-top:4px;">Operational Excellence</div>
+            <div style="font-size:14.5px;color:var(--ink-soft);margin-top:10px;line-height:1.55;">Using systems and smart practices to push efficiency and profitability to world-class levels.</div>
+            <div style="margin-top:16px;background:var(--mist);border-radius:12px;padding:16px 18px;">
+              <div style="font-size:13px;font-weight:700;color:var(--blueberry);">&#127978; Walmart &mdash; Retail Link</div>
+              <div style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;">Links suppliers to all <b>11,666 stores</b>. A sale instantly tells the supplier to ship a replacement.</div>
+              <div class="row" style="gap:24px;margin-top:12px;">
+                <div><div class="kn" style="font-size:24px;">$514B</div><div class="kd">global sales, 2019</div></div>
+                <div><div class="kn" style="font-size:24px;">$600</div><div class="kd">sales per sq ft (Target: $300)</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="padding:24px 26px;border-top:4px solid var(--gold);">
+            <div class="kt" style="color:var(--gold-deep);">Driver 2</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:23px;color:var(--ink);margin-top:4px;">New Products, Services &amp; Business Models</div>
+            <div style="font-size:14.5px;color:var(--ink-soft);margin-top:10px;line-height:1.55;">A <b>business model</b> describes how a firm produces, delivers, and sells to create wealth &mdash; technology can rewrite it.</div>
+            <div style="margin-top:16px;background:var(--mist);border-radius:12px;padding:16px 18px;">
+              <div style="font-size:13px;font-weight:700;color:var(--blueberry);">&#127925; Apple &mdash; iTunes</div>
+              <div style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;">Turned music on vinyl, tapes, and CDs into a <b>legal download model</b> &mdash; then iPod, iPhone, iPad.</div>
+              <div class="row" style="gap:10px;margin-top:14px;flex-wrap:wrap;">
+                <span class="tagx">iPod</span><span class="tagx">iTunes Store</span><span class="tagx">iPhone</span><span class="tagx">iPad</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 15 · OBJECTIVES 3&4 ============ -->
+    <section class="slide" id="s15">
+      <div class="pad">
+        <div class="eyebrow anim">Business Drivers &nbsp;·&nbsp; 3 &amp; 4 of 6</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Knowing your customers &mdash; and deciding with real data</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:26px;gap:22px;">
+          <div class="card" style="padding:24px 26px;border-top:4px solid var(--blueberry);">
+            <div class="kt" style="color:var(--blueberry);">Driver 3</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:23px;color:var(--ink);margin-top:4px;">Customer &amp; Supplier Intimacy</div>
+            <div style="font-size:14.5px;color:var(--ink-soft);margin-top:10px;line-height:1.55;">Serve customers the way they want &mdash; they return and buy more. Engage suppliers &mdash; costs fall.</div>
+            <div style="margin-top:14px;background:var(--mist);border-radius:12px;padding:14px 16px;">
+              <div style="font-size:13px;font-weight:700;color:var(--blueberry);">&#127976; Mandarin Oriental</div>
+              <div style="font-size:13px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">Rooms adjust lighting, temperature &amp; music to each guest's stored profile on arrival.</div>
+            </div>
+            <div style="margin-top:12px;background:var(--mist);border-radius:12px;padding:14px 16px;">
+              <div style="font-size:13px;font-weight:700;color:var(--blueberry);">&#128085; JCPenney &amp; TAL Apparel</div>
+              <div style="font-size:13px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">A shirt sale in the US pings Hong Kong instantly. TAL makes <b>1 in 8</b> US dress shirts and ships direct &mdash; surplus inventory near <b>zero</b>.</div>
+            </div>
+          </div>
+          <div class="card" style="padding:24px 26px;border-top:4px solid var(--gold);">
+            <div class="kt" style="color:var(--gold-deep);">Driver 4</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:23px;color:var(--ink);margin-top:4px;">Improved Decision Making</div>
+            <div style="font-size:14.5px;color:var(--ink-soft);margin-top:10px;line-height:1.55;">Without good data, managers run on forecasts, guesses, and luck &mdash; causing over/under-production and lost customers.</div>
+            <div style="margin-top:14px;background:var(--mist);border-radius:12px;padding:16px 18px;">
+              <div style="font-size:13px;font-weight:700;color:var(--blueberry);">&#128225; Verizon &mdash; digital dashboard</div>
+              <div style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;">Real-time view of customer complaints, network performance, and outages by locality &mdash; so crews are dispatched instantly and service is restored fast.</div>
+            </div>
+            <div class="t-note" style="margin-top:14px;">Real-time marketplace data replaces the &ldquo;information fog bank.&rdquo;</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 16 · OBJECTIVES 5&6 ============ -->
+    <section class="slide" id="s16">
+      <div class="pad">
+        <div class="eyebrow anim">Business Drivers &nbsp;·&nbsp; 5 &amp; 6 of 6</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Pulling ahead &mdash; and simply staying in business</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:26px;gap:22px;">
+          <div class="card" style="padding:24px 26px;border-top:4px solid var(--blueberry);">
+            <div class="kt" style="color:var(--blueberry);">Driver 5</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:23px;color:var(--ink);margin-top:4px;">Competitive Advantage</div>
+            <div style="font-size:14.5px;color:var(--ink-soft);margin-top:10px;line-height:1.55;">Achieve the first four objectives and you usually pull ahead: doing things better, charging less, responding in real time.</div>
+            <div style="margin-top:16px;background:var(--mist);border-radius:12px;padding:16px 18px;">
+              <div style="font-size:13.5px;color:var(--ink-soft);line-height:1.55;">Industry leaders <b>Apple</b>, <b>Walmart</b>, and <b>UPS</b> all win because they know how to use information systems for exactly this purpose.</div>
+            </div>
+          </div>
+          <div class="card" style="padding:24px 26px;border-top:4px solid var(--gold);">
+            <div class="kt" style="color:var(--gold-deep);">Driver 6</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:23px;color:var(--ink);margin-top:4px;">Survival</div>
+            <div style="font-size:14.5px;color:var(--ink-soft);margin-top:10px;line-height:1.55;">Sometimes systems are simply a <b>necessity</b> &mdash; driven by competitors or by law.</div>
+            <div style="margin-top:14px;display:flex;flex-direction:column;gap:9px;">
+              <div class="lawrow"><span class="lawname">Citibank ATMs</span><span class="lawval">competitors had to follow &mdash; now table stakes</span></div>
+              <div class="lawrow"><span class="lawname">Toxic Substances Control Act (1976)</span><span class="lawval">keep exposure records <b>30 years</b></span></div>
+              <div class="lawrow"><span class="lawname">Sarbanes&ndash;Oxley (2002)</span><span class="lawval">retain audit records &amp; email <b>5 years</b></span></div>
+              <div class="lawrow"><span class="lawname">Dodd&ndash;Frank (2010)</span><span class="lawval">expanded reporting on derivatives</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 17 · TOOL · SIX OBJECTIVES EXPLORER ============ -->
+    <section class="slide" id="s17">
+      <div style="position:absolute;left:74px;right:74px;top:48px;">
+        <div class="row between center anim">
+          <div class="demo-badge"><span class="dot"></span>Live Demo &nbsp;·&nbsp; Interactive</div>
+          <div class="howto"><span class="k">CLICK</span> an objective to see the real company and the number behind it</div>
+        </div>
+        <div class="anim d1" style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;margin-top:14px;">Six Business Objectives &mdash; Explorer</div>
+      </div>
+      <div class="demo-stage compact anim d2">
+        <div class="obj-wrap">
+          <div class="obj-rail" id="objRail"></div>
+          <div class="obj-detail" id="objDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 18 · DIVIDER 1-2 ============ -->
+    <section class="slide dark-bg" id="s18">
+      <div class="dotgrid"></div>
+      <div class="pad" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="row center anim" style="gap:18px;">
+          <div class="bignum">02</div>
+          <div>
+            <div class="eyebrow on-dark">Learning Objective 1-2</div>
+            <div style="font-family:var(--font-mono);font-size:13px;color:var(--lavender);margin-top:8px;letter-spacing:.05em;">The anatomy of a system</div>
+          </div>
+        </div>
+        <h2 class="anim d2" style="font-size:46px;margin-top:30px;max-width:900px;">What exactly is an information system, and how does it work?</h2>
+        <div class="accent-bar anim d2" style="background:var(--gold);"></div>
+        <div class="lead anim d3" style="margin-top:22px;max-width:740px;">Its people, organizational, and technology components &mdash; and the three activities that turn raw data into something a manager can actually use.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 19 · IT vs IS ============ -->
+    <section class="slide" id="s19">
+      <div class="pad">
+        <div class="eyebrow anim">Two terms, often confused</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Information technology vs. information system</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:26px;gap:22px;">
+          <div class="defn">
+            <div class="defn-h"><span class="ic" style="background:var(--slate);">&#128421;&#65039;</span>Information Technology (IT)</div>
+            <div class="defn-b">All the <b>hardware and software</b> a firm needs to achieve its objectives &mdash; computers, storage, mobile devices, operating systems, and the thousands of programs in a typical large firm.</div>
+            <div class="t-note" style="margin-top:14px;">The tools and materials.</div>
+          </div>
+          <div class="defn" style="border-color:var(--blueberry);">
+            <div class="defn-h"><span class="ic" style="background:var(--blueberry);">&#9881;&#65039;</span>Information System (IS)</div>
+            <div class="defn-b">A set of <b>interrelated components</b> that collect, process, store, and distribute information to support decision making, coordination, and control &mdash; and help people analyze problems and create new products.</div>
+            <div class="t-note" style="margin-top:14px;">The architecture, design, and purpose built from those tools.</div>
+          </div>
+        </div>
+        <div class="anim d3" style="margin-top:22px;background:var(--mist);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:18px;">
+          <div style="font-size:30px;">&#127968;</div>
+          <div style="font-size:14.5px;color:var(--ink-soft);line-height:1.55;"><b>The house analogy:</b> hammers, nails, and lumber are not a house. Computers and programs are the hammer, nails, and lumber of an information system &mdash; alone, they can't produce the information an organization needs.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 20 · DATA vs INFORMATION ============ -->
+    <section class="slide" id="s20">
+      <div class="pad">
+        <div class="eyebrow anim">Figure 1.1 &nbsp;·&nbsp; The supermarket checkout</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Data becomes information</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:24px;gap:22px;align-items:stretch;">
+          <div class="defn" style="border-color:var(--slate);">
+            <div class="defn-h" style="font-size:18px;"><span class="ic" style="background:var(--slate);width:34px;height:34px;font-size:17px;">#</span>Data</div>
+            <div class="defn-b" style="margin-top:8px;">Streams of <b>raw facts</b> &mdash; events before they're organized into a usable form.</div>
+            <div style="margin-top:12px;font-family:var(--font-mono);font-size:12.5px;background:var(--blueberry-deep);color:#cfe;border-radius:10px;padding:14px 16px;line-height:1.7;">
+              331&nbsp;&nbsp;Brite Dish Soap&nbsp;&nbsp;1.29<br>
+              863&nbsp;&nbsp;BL Hill Coffee&nbsp;&nbsp;&nbsp;4.69<br>
+              173&nbsp;&nbsp;Meow Cat&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.79<br>
+              331&nbsp;&nbsp;Brite Dish Soap&nbsp;&nbsp;1.29<br>
+              663&nbsp;&nbsp;Country Ham&nbsp;&nbsp;&nbsp;&nbsp;3.29<br>
+              <span style="opacity:.5;">&#8942;</span>
+            </div>
+          </div>
+          <div class="defn" style="border-color:var(--blueberry);">
+            <div class="defn-h" style="font-size:18px;"><span class="ic" style="background:var(--blueberry);width:34px;height:34px;font-size:17px;">&#10003;</span>Information</div>
+            <div class="defn-b" style="margin-top:8px;">Data <b>shaped into a meaningful, useful form</b> &mdash; totaled and organized so it answers a question.</div>
+            <div style="margin-top:12px;background:var(--mist);border-radius:10px;padding:16px 18px;">
+              <div style="font-size:12px;color:var(--slate);font-weight:700;">Sales Region: Northwest &nbsp;·&nbsp; Store #122</div>
+              <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px;">
+                <span style="font-size:14px;color:var(--ink);font-weight:600;">Brite Dish Soap &mdash; units sold</span>
+                <span class="kn" style="font-size:22px;">7,156</span>
+              </div>
+              <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:baseline;">
+                <span style="font-size:14px;color:var(--ink);font-weight:600;">YTD sales</span>
+                <span class="kn" style="font-size:22px;">$9,231.24</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="anim d3 t-note" style="margin-top:18px;text-align:center;">Same raw scans &mdash; but now a manager can see what's selling and act on it. Next: do it yourself in a live demo.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 21 · TOOL · DATA TRANSFORMER ============ -->
+    <section class="slide" id="s21">
+      <div style="position:absolute;left:74px;right:74px;top:48px;">
+        <div class="row between center anim">
+          <div class="demo-badge"><span class="dot"></span>Live Demo &nbsp;·&nbsp; Try it</div>
+          <div class="howto"><span class="k">PICK</span> a product, then <span class="k">PROCESS</span> the raw scans into information</div>
+        </div>
+        <div class="anim d1" style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;margin-top:14px;">Data &#8594; Information Transformer</div>
+      </div>
+      <div class="demo-stage compact anim d2">
+        <div class="dx-wrap">
+          <div class="dx-controls">
+            <span style="font-size:13.5px;color:var(--ink-soft);font-weight:600;">Analyze product:</span>
+            <select class="dx-sel" id="dxSel"></select>
+            <button class="btn" id="dxRun">Process data &#8594;</button>
+            <span class="t-note" id="dxHint" style="margin-left:4px;">Raw scans on the left are just facts.</span>
+          </div>
+          <div class="dx-main">
+            <div class="dx-panel dx-data">
+              <div class="ph">&#128196; Raw data &mdash; register scans</div>
+              <div class="dx-rows" id="dxData"></div>
+            </div>
+            <div class="dx-arrow">
+              <div class="ar" id="dxArrow">&#8594;</div>
+              <div class="pl">process</div>
+            </div>
+            <div class="dx-panel dx-info">
+              <div class="ph">&#10003; Information &mdash; meaningful output</div>
+              <div class="dx-info-body" id="dxInfo"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 22 · IPO + FEEDBACK ============ -->
+    <section class="slide" id="s22">
+      <div class="pad">
+        <div class="eyebrow anim">Figure 1.2 &nbsp;·&nbsp; Functions of an information system</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Input &#8594; Processing &#8594; Output &mdash; plus feedback</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="row anim d2" style="margin-top:30px;gap:14px;align-items:stretch;">
+          <div class="flowbox"><div class="fi">&#128229;</div><div class="ft">Input</div><div class="fd">Captures raw data from inside the firm or its environment</div></div>
+          <div class="flowarr">&#8594;</div>
+          <div class="flowbox" style="border-color:var(--blueberry);"><div class="fi">&#9881;&#65039;</div><div class="ft">Processing</div><div class="fd">Classifies, arranges &amp; calculates &mdash; converts input into meaningful form</div></div>
+          <div class="flowarr">&#8594;</div>
+          <div class="flowbox"><div class="fi">&#128228;</div><div class="ft">Output</div><div class="fd">Transfers processed information to the people who use it</div></div>
+        </div>
+        <div class="anim d3" style="margin-top:18px;display:flex;align-items:center;gap:14px;background:var(--mist);border-radius:13px;padding:14px 20px;">
+          <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--blueberry);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;">&#8635; FEEDBACK</div>
+          <div style="font-size:14px;color:var(--ink-soft);line-height:1.5;">Output returned to the right people to help them <b>evaluate and correct the input</b> &mdash; the loop that lets a system improve over time.</div>
+        </div>
+        <div class="anim d4" style="margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 20px;">
+          <div style="font-size:13px;font-weight:700;color:var(--blueberry);">In PCL's project management system</div>
+          <div style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;"><b>Input:</b> contractor names, project IDs, labor &amp; material costs, start/end dates &nbsp;&#8594;&nbsp; <b>Processing:</b> calculate cost &amp; duration &nbsp;&#8594;&nbsp; <b>Output:</b> which projects are over budget, late, or on time.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 23 · TOOL · IPO SIMULATOR ============ -->
+    <section class="slide" id="s23">
+      <div style="position:absolute;left:74px;right:74px;top:48px;">
+        <div class="row between center anim">
+          <div class="demo-badge"><span class="dot"></span>Live Demo &nbsp;·&nbsp; Run it</div>
+          <div class="howto"><span class="k">PRESS RUN</span> to watch data flow through the system &mdash; and loop back as feedback</div>
+        </div>
+        <div class="anim d1" style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;margin-top:14px;">Information System Simulator</div>
+      </div>
+      <div class="demo-stage compact anim d2">
+        <div class="ipo-wrap">
+          <div class="ipo-bar">
+            <div style="font-size:14px;color:var(--ink-soft);" id="ipoStatus">A delivery company's package system. Press <b>Run</b> to send data through it.</div>
+            <button class="btn" id="ipoRun">&#9654; Run system</button>
+          </div>
+          <div class="ipo-track" id="ipoTrack"></div>
+          <div class="ipo-fb" id="ipoFb"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 24 · THREE DIMENSIONS ============ -->
+    <section class="slide" id="s24">
+      <div class="pad">
+        <div class="eyebrow anim">Figure 1.3 &nbsp;·&nbsp; More than computers</div>
+        <div class="h2 anim d1" style="margin-top:14px;">The three dimensions of every information system</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g3 anim d2" style="margin-top:26px;gap:18px;">
+          <div class="card" style="padding:22px 22px;border-top:4px solid var(--blueberry);">
+            <div style="font-size:30px;">&#127970;</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--ink);margin-top:8px;">Organizations</div>
+            <div style="font-size:13.5px;color:var(--ink-soft);margin-top:8px;line-height:1.55;">Hierarchy and specialties, <b>business processes</b>, formal rules, culture, and politics. It's a two-way street &mdash; firms shape systems as much as systems shape firms.</div>
+          </div>
+          <div class="card" style="padding:22px 22px;border-top:4px solid var(--gold);">
+            <div style="font-size:30px;">&#128101;</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--ink);margin-top:8px;">People</div>
+            <div style="font-size:13.5px;color:var(--ink-soft);margin-top:8px;line-height:1.55;">Skilled people build, run, and use systems. Training, attitudes, and management matter. <b>Technology is cheap; people are expensive</b> &mdash; only people solve business problems.</div>
+          </div>
+          <div class="card" style="padding:22px 22px;border-top:4px solid var(--electric);">
+            <div style="font-size:30px;">&#128268;</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--ink);margin-top:8px;">Technology</div>
+            <div style="font-size:13.5px;color:var(--ink-soft);margin-top:8px;line-height:1.55;">Hardware, software, <b>data management</b>, and networking/telecom &mdash; including the Internet, intranets, extranets, and the Web. Together: the firm's <b>IT infrastructure</b>.</div>
+          </div>
+        </div>
+        <div class="anim d4 t-note" style="margin-top:20px;text-align:center;">An information system sits where all three overlap &mdash; and you can balance them yourself in a moment.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 25 · IS LITERACY & MIS ============ -->
+    <section class="slide" id="s25">
+      <div class="pad">
+        <div class="eyebrow anim">Literacy &amp; the field of MIS</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Seeing the whole system, not just the computer</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:26px;gap:22px;">
+          <div class="defn" style="border-color:var(--blueberry);">
+            <div class="defn-h" style="font-size:18px;"><span class="ic" style="background:var(--blueberry);width:34px;height:34px;font-size:18px;">&#128161;</span>Information systems literacy</div>
+            <div class="defn-b" style="margin-top:8px;">A <b>behavioral and technical</b> understanding &mdash; the people and organizational dimensions <i>plus</i> the technology. The broad view.</div>
+          </div>
+          <div class="defn" style="border-color:var(--slate);">
+            <div class="defn-h" style="font-size:18px;"><span class="ic" style="background:var(--slate);width:34px;height:34px;font-size:18px;">&#128187;</span>Computer literacy</div>
+            <div class="defn-b" style="margin-top:8px;">Focuses primarily on <b>knowledge of the technology</b> itself &mdash; how computer-based tools work. The narrow view.</div>
+          </div>
+        </div>
+        <div class="anim d3" style="margin-top:22px;background:var(--blueberry);border-radius:16px;padding:24px 28px;color:#fff;">
+          <div style="font-family:var(--font-display);font-weight:800;font-size:21px;">Management Information Systems (MIS)</div>
+          <div style="font-size:14.5px;color:var(--lavender-soft);margin-top:8px;line-height:1.6;max-width:880px;">The field that pursues this broader literacy &mdash; dealing with the <b>behavioral and technical</b> issues around the development, use, and impact of the information systems managers and employees use.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 26 · TOOL · POT BALANCER ============ -->
+    <section class="slide" id="s26">
+      <div style="position:absolute;left:74px;right:74px;top:48px;">
+        <div class="row between center anim">
+          <div class="demo-badge"><span class="dot"></span>Live Demo &nbsp;·&nbsp; Try it</div>
+          <div class="howto"><span class="k">TOGGLE</span> each dimension &mdash; a real system needs all three switched on</div>
+        </div>
+        <div class="anim d1" style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;margin-top:14px;">People + Organization + Technology Balancer</div>
+      </div>
+      <div class="demo-stage compact anim d2">
+        <div class="pot-wrap">
+          <div class="pot-left">
+            <div style="font-size:13px;color:var(--slate);font-weight:600;">Each switch lights its circle. A real information system lives where all three overlap.</div>
+            <div class="pot-venn" id="potVenn">
+              <div class="pot-circle pot-cp" id="potCircP"><span class="cl">People</span></div>
+              <div class="pot-circle pot-co" id="potCircO"><span class="cl">Organizations</span></div>
+              <div class="pot-circle pot-ct" id="potCircT"><span class="cl">Technology</span></div>
+              <div class="pot-core" id="potCore">IS</div>
+            </div>
+          </div>
+          <div class="pot-right">
+            <div class="pot-dim o" data-dim="org" id="potOrg">
+              <div class="dh"><span class="dch">&#10003;</span><span class="dt">&#127970;&nbsp; Organizations</span></div>
+              <div class="dd">Business processes, culture, rules &amp; politics</div>
+            </div>
+            <div class="pot-dim p" data-dim="people" id="potPeople">
+              <div class="dh"><span class="dch">&#10003;</span><span class="dt">&#128101;&nbsp; People</span></div>
+              <div class="dd">Skills, training, attitudes &amp; management</div>
+            </div>
+            <div class="pot-dim t" data-dim="tech" id="potTech">
+              <div class="dh"><span class="dch">&#10003;</span><span class="dt">&#128268;&nbsp; Technology</span></div>
+              <div class="dd">Hardware, software, data &amp; networks</div>
+            </div>
+            <div class="pot-status" id="potStatus">
+              <div class="ps-ic">&#129523;</div>
+              <div class="ps-t">Incomplete system</div>
+              <div class="ps-d">Switch all three dimensions on to form a working information system.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 27 · DIVIDER 1-3 ============ -->
+    <section class="slide dark-bg" id="s27">
+      <div class="dotgrid"></div>
+      <div class="pad" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="row center anim" style="gap:18px;">
+          <div class="bignum">03</div>
+          <div>
+            <div class="eyebrow on-dark">Learning Objective 1-3</div>
+            <div style="font-family:var(--font-mono);font-size:13px;color:var(--lavender);margin-top:8px;letter-spacing:.05em;">A method you'll use in every case</div>
+          </div>
+        </div>
+        <h2 class="anim d2" style="font-size:46px;margin-top:30px;max-width:900px;">A four-step method for business problem solving</h2>
+        <div class="accent-bar anim d2" style="background:var(--gold);"></div>
+        <div class="lead anim d3" style="margin-top:22px;max-width:740px;">Real business problems are rarely simple. Information systems are one major way to solve them &mdash; if you work through the problem the right way.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 28 · FOUR STEPS ============ -->
+    <section class="slide" id="s28">
+      <div class="pad">
+        <div class="eyebrow anim">Figure 1.4 &nbsp;·&nbsp; A continuous process</div>
+        <div class="h2 anim d1" style="margin-top:14px;">The four steps of problem solving</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g4 anim d2" style="margin-top:26px;gap:16px;">
+          <div class="card" style="padding:20px;border-top:4px solid var(--blueberry);">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--lavender);">1</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--ink);margin-top:4px;">Problem Identification</div>
+            <div style="font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.5;">Agree that a problem exists, what it is, and its causes &mdash; across organization, technology &amp; people factors.</div>
+          </div>
+          <div class="card" style="padding:20px;border-top:4px solid var(--blueberry);">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--lavender);">2</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--ink);margin-top:4px;">Solution Design</div>
+            <div style="font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.5;">Design <b>several</b> alternatives. Most good solutions blend technology with organizational and people change.</div>
+          </div>
+          <div class="card" style="padding:20px;border-top:4px solid var(--blueberry);">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--lavender);">3</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--ink);margin-top:4px;">Evaluation &amp; Choice</div>
+            <div style="font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.5;">Weigh cost, feasibility, time &mdash; and the <b>support of employees and managers</b>, without which a solution fails.</div>
+          </div>
+          <div class="card" style="padding:20px;border-top:4px solid var(--gold);">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--gold-deep);">4</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--ink);margin-top:4px;">Implementation</div>
+            <div style="font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.5;">Build, test, train, document &mdash; manage change, then <b>measure outcomes</b> and feed them back.</div>
+          </div>
+        </div>
+        <div class="anim d4" style="margin-top:20px;display:flex;align-items:center;gap:14px;background:var(--mist);border-radius:13px;padding:14px 20px;">
+          <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--blueberry);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;">&#8635; FEEDBACK LOOP</div>
+          <div style="font-size:14px;color:var(--ink-soft);line-height:1.5;">Outcomes are continually measured and fed back &mdash; so the problem definition, solutions, and choices can all change with experience.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 29 · TABLE 1.2 DIMENSIONS ============ -->
+    <section class="slide" id="s29">
+      <div class="pad">
+        <div class="eyebrow anim">Table 1.2 &nbsp;·&nbsp; Dimensions of business problems</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Every interesting problem has three dimensions</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g3 anim d2" style="margin-top:24px;gap:18px;align-items:start;">
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div style="background:var(--blueberry);color:#fff;padding:13px 18px;font-family:var(--font-display);font-weight:800;font-size:16px;">&#127970; Organizational</div>
+            <ul class="blist" style="padding:16px 18px 18px;margin:0;">
+              <li>Outdated business processes</li>
+              <li>Unsupportive culture &amp; attitudes</li>
+              <li>Political conflict</li>
+              <li>Turbulent environment, change</li>
+              <li>Complexity of task; inadequate resources</li>
+            </ul>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div style="background:var(--electric);color:#fff;padding:13px 18px;font-family:var(--font-display);font-weight:800;font-size:16px;">&#128268; Technology</div>
+            <ul class="blist" style="padding:16px 18px 18px;margin:0;">
+              <li>Insufficient or aging hardware</li>
+              <li>Outdated software</li>
+              <li>Inadequate database capacity</li>
+              <li>Insufficient network capacity</li>
+              <li>Old systems incompatible with new tech</li>
+            </ul>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div style="background:var(--gold-deep);color:#fff;padding:13px 18px;font-family:var(--font-display);font-weight:800;font-size:16px;">&#128101; People</div>
+            <ul class="blist" style="padding:16px 18px 18px;margin:0;">
+              <li>Lack of employee training</li>
+              <li>Difficulty evaluating performance</li>
+              <li>Legal &amp; regulatory compliance</li>
+              <li>Poor or indecisive management</li>
+              <li>Weak support, participation &amp; incentives</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 30 · CRITICAL THINKING ============ -->
+    <section class="slide" id="s30">
+      <div class="pad">
+        <div class="eyebrow anim">The role of critical thinking</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Don't grab the first solution</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="anim d2" style="margin-top:18px;background:var(--blueberry);border-radius:14px;padding:18px 24px;color:#fff;">
+          <div style="font-size:15.5px;line-height:1.55;"><b style="color:var(--gold);">Critical thinking</b> &mdash; the sustained suspension of judgment with an awareness of multiple perspectives and alternatives.</div>
+        </div>
+        <div class="grid g2 anim d3" style="margin-top:22px;gap:16px;">
+          <div class="card" style="padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+            <div style="font-size:24px;">&#129300;</div>
+            <div><div style="font-weight:800;font-size:15.5px;color:var(--ink);">Maintain doubt &amp; suspend judgment</div><div style="font-size:13px;color:var(--ink-soft);margin-top:5px;line-height:1.5;">The most common error is judging the problem too soon. Doubt creates room for creative thinking.</div></div>
+          </div>
+          <div class="card" style="padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+            <div style="font-size:24px;">&#128064;</div>
+            <div><div style="font-weight:800;font-size:15.5px;color:var(--ink);">Be aware of different perspectives</div><div style="font-size:13px;color:var(--ink-soft);margin-top:5px;line-height:1.5;">View every problem through technology, organization, and people lenses &mdash; keep the useful ones.</div></div>
+          </div>
+          <div class="card" style="padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+            <div style="font-size:24px;">&#129514;</div>
+            <div><div style="font-weight:800;font-size:15.5px;color:var(--ink);">Test alternatives, let experience guide</div><div style="font-size:13px;color:var(--ink-soft);margin-top:5px;line-height:1.5;">Model solutions, gather data, and reassess. Not all contingencies can be known in advance.</div></div>
+          </div>
+          <div class="card" style="padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+            <div style="font-size:24px;">&#9888;&#65039;</div>
+            <div><div style="font-weight:800;font-size:15.5px;color:var(--ink);">Know your limitations</div><div style="font-size:13px;color:var(--ink-soft);margin-top:5px;line-height:1.5;">Be aware of organizational and personal limits. A rote model alone never guarantees a correct answer.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 31 · PROCESS NOT EVENT ============ -->
+    <section class="slide" id="s31">
+      <div class="pad" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="eyebrow anim">Problem solving: a process, not an event</div>
+        <div class="h2 anim d1" style="margin-top:14px;max-width:900px;">The work doesn't end when you pick a solution</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:26px;gap:24px;align-items:center;">
+          <div>
+            <div style="font-size:16px;color:var(--ink-soft);line-height:1.65;">It's tempting to treat problem solving like a baseball game &mdash; over at some point. In the real world it rarely is. Chosen solutions can fail, partly work, or stop fitting as the problem itself changes.</div>
+            <div style="margin-top:16px;font-size:16px;color:var(--ink-soft);line-height:1.65;">Hackers write new virus variants; antivirus must keep evolving. For all these reasons, problem solving is <b>continuous</b>.</div>
+          </div>
+          <div class="card" style="padding:26px 28px;border-left:4px solid var(--alert);background:linear-gradient(135deg,#fff,#FFF7F7);">
+            <div style="font-size:30px;">&#128760;&#65039;</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--ink);margin-top:8px;">NASA &amp; the shuttle foam</div>
+            <div style="font-size:14px;color:var(--ink-soft);margin-top:10px;line-height:1.55;">NASA spent more than <b style="color:var(--alert);">$1 billion</b> to fix a problem with shedding foam on the space shuttle &mdash; and experience proved the initial solution did not work.</div>
+            <div class="t-note" style="margin-top:14px;">Even with vast resources, the first answer is rarely the last.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 32 · TOOL · PROBLEM-SOLVING SIMULATOR ============ -->
+    <section class="slide" id="s32">
+      <div style="position:absolute;left:74px;right:74px;top:48px;">
+        <div class="row between center anim">
+          <div class="demo-badge"><span class="dot"></span>Live Demo &nbsp;·&nbsp; Decide</div>
+          <div class="howto"><span class="k">CHOOSE</span> the best move at each step &mdash; walk a real problem through all four stages</div>
+        </div>
+        <div class="anim d1" style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;margin-top:14px;">Four-Step Problem-Solving Simulator</div>
+      </div>
+      <div class="demo-stage compact anim d2">
+        <div class="ps-wrap">
+          <div class="ps-steps" id="psSteps"></div>
+          <div class="ps-body" id="psBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 33 · DIVIDER 1-4 ============ -->
+    <section class="slide dark-bg" id="s33">
+      <div class="dotgrid"></div>
+      <div class="pad" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="row center anim" style="gap:18px;">
+          <div class="bignum">04</div>
+          <div>
+            <div class="eyebrow on-dark">Learning Objective 1-4</div>
+            <div style="font-family:var(--font-mono);font-size:13px;color:var(--lavender);margin-top:8px;letter-spacing:.05em;">No matter your major</div>
+          </div>
+        </div>
+        <h2 class="anim d2" style="font-size:46px;margin-top:30px;max-width:900px;">What information systems skills do business careers need?</h2>
+        <div class="accent-bar anim d2" style="background:var(--gold);"></div>
+        <div class="lead anim d3" style="margin-top:22px;max-width:760px;">Looking to 2026, the US economy will create <b style="color:#fff;">11.5 million new jobs</b>, and 34 million more will open as people retire &mdash; and IS will touch every one of them.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 34 · CAREERS OVERVIEW ============ -->
+    <section class="slide" id="s34">
+      <div class="pad">
+        <div class="eyebrow anim">How systems reshape each field</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Every business major runs on information systems</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g3 anim d2" style="margin-top:24px;gap:16px;">
+          <div class="card" style="padding:18px 20px;"><div style="font-size:24px;">&#129518;</div><div style="font-weight:800;font-size:16px;color:var(--ink);margin-top:6px;">Accounting</div><div style="font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.45;">Needs databases, reporting systems &amp; networks to trace online transactions. <b style="color:var(--blueberry);">+11% by 2026</b>.</div></div>
+          <div class="card" style="padding:18px 20px;"><div style="font-size:24px;">&#128176;</div><div style="font-weight:800;font-size:16px;color:var(--ink);margin-top:6px;">Finance</div><div style="font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.45;">So tied to systems that many co-major in IS. Advisors grow 15%. <b style="color:var(--blueberry);">+12% by 2026</b>.</div></div>
+          <div class="card" style="padding:18px 20px;"><div style="font-size:24px;">&#128226;</div><div style="font-weight:800;font-size:16px;color:var(--ink);margin-top:6px;">Marketing</div><div style="font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.45;">No field changed more &mdash; CRM &amp; big databases of customer behavior. <b style="color:var(--blueberry);">+10% by 2026</b>.</div></div>
+          <div class="card" style="padding:18px 20px;"><div style="font-size:24px;">&#127981;</div><div style="font-weight:800;font-size:16px;color:var(--ink);margin-top:6px;">Operations Mgmt</div><div style="font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.45;">Coordinate &amp; optimize resources with heavy database and analytical software use.</div></div>
+          <div class="card" style="padding:18px 20px;"><div style="font-size:24px;">&#128188;</div><div style="font-weight:800;font-size:16px;color:var(--ink);margin-top:6px;">Management</div><div style="font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.45;">Largest group &mdash; 13M+. Impossible to lead a firm without systems. <b style="color:var(--blueberry);">+7% by 2026</b>.</div></div>
+          <div class="card" style="padding:18px 20px;border-top:3px solid var(--gold);"><div style="font-size:24px;">&#128187;</div><div style="font-weight:800;font-size:16px;color:var(--ink);margin-top:6px;">Information Systems</div><div style="font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.45;">Software devs <b>+24%</b>, web devs <b>+15%</b>. <b style="color:var(--gold-deep);">+13% &mdash; 500k+ new jobs</b>.</div></div>
+        </div>
+        <div class="anim d4 t-note" style="margin-top:18px;text-align:center;">Explore the growth field by field in the next live demo.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 35 · TOOL · CAREER EXPLORER ============ -->
+    <section class="slide" id="s35">
+      <div style="position:absolute;left:74px;right:74px;top:48px;">
+        <div class="row between center anim">
+          <div class="demo-badge"><span class="dot"></span>Live Demo &nbsp;·&nbsp; Explore</div>
+          <div class="howto"><span class="k">CLICK</span> a field's bar to see projected new jobs and the skills it wants</div>
+        </div>
+        <div class="anim d1" style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;margin-top:14px;">MIS Career Explorer &mdash; Job Growth to 2026</div>
+      </div>
+      <div class="demo-stage compact anim d2">
+        <div class="car-wrap">
+          <div class="car-left">
+            <div style="font-size:13px;color:var(--slate);font-weight:600;">Projected US job growth by 2026 &mdash; click any field.</div>
+            <div class="car-chart" id="carChart"></div>
+          </div>
+          <div class="car-right" id="carDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 36 · OUTSOURCING ============ -->
+    <section class="slide" id="s36">
+      <div class="pad">
+        <div class="eyebrow anim">Outsourcing &amp; offshoring</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Which work moves &mdash; and which stays</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:24px;gap:22px;">
+          <div class="card" style="padding:22px 24px;border-top:4px solid var(--slate);">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--ink);">&#127760; Easily outsourced offshore</div>
+            <ul class="blist" style="margin-top:12px;">
+              <li>Production &amp; maintenance <b>programming</b></li>
+              <li>Call-center work tied to CRM systems</li>
+              <li>Routine, repeatable technical tasks</li>
+            </ul>
+            <div class="t-note" style="margin-top:12px;">Advantage of low-wage countries: low wages &amp; available talent &mdash; not new ideas.</div>
+          </div>
+          <div class="card" style="padding:22px 24px;border-top:4px solid var(--blueberry);">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--ink);">&#127969; Tends to stay in the US</div>
+            <ul class="blist" style="margin-top:12px;">
+              <li>Business process &amp; user-interface design</li>
+              <li>Supply chain management</li>
+              <li><b>Innovative</b> new products, services &amp; systems</li>
+            </ul>
+            <div class="t-note" style="margin-top:12px;">Cheaper systems mean more get built &mdash; raising domestic IS demand overall.</div>
+          </div>
+        </div>
+        <div class="anim d3" style="margin-top:18px;background:var(--blueberry);border-radius:13px;padding:16px 22px;color:#fff;font-size:14.5px;line-height:1.55;">
+          <b style="color:var(--gold);">The student's challenge:</b> build high-level skills through education and experience that <i>cannot</i> be outsourced.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 37 · WILL AI KILL JOBS ============ -->
+    <section class="slide" id="s37">
+      <div class="pad">
+        <div class="row between center anim">
+          <div class="eyebrow">Interactive Session: People</div>
+          <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--slate);">Case contributed by Joyce Chan, City University of Hong Kong</div>
+        </div>
+        <div class="h2 anim d1" style="margin-top:14px;">Will AI kill jobs?</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="anim d2" style="margin-top:18px;font-size:15px;color:var(--ink-soft);line-height:1.6;max-width:960px;">AI is causing a paradigm shift, like the World Wide Web before it &mdash; used for customer service, search, ad targeting, and limited diagnoses. It can cut costs and aid decisions, but many <b>worry it threatens job stability</b>. The evidence is genuinely mixed:</div>
+        <div class="grid g3 anim d3" style="margin-top:20px;gap:16px;">
+          <div class="card" style="padding:18px 20px;border-left:3px solid var(--alert);">
+            <div class="kt" style="color:var(--alert);">OECD &mdash; 32 countries</div>
+            <div class="kn" style="font-size:26px;">~14%</div>
+            <div class="kd">of jobs at <b>high risk</b> of automation &mdash; still around <b>66 million</b> jobs.</div>
+          </div>
+          <div class="card" style="padding:18px 20px;border-left:3px solid var(--electric);">
+            <div class="kt" style="color:var(--electric);">McKinsey &amp; Company</div>
+            <div class="kn" style="font-size:26px;">50M</div>
+            <div class="kd">new jobs AI may generate by <b>2030</b> &mdash; but up to <b>375M</b> may need to switch occupations.</div>
+          </div>
+          <div class="card" style="padding:18px 20px;border-left:3px solid var(--success);">
+            <div class="kt" style="color:var(--success);">Dun &amp; Bradstreet survey</div>
+            <div class="kn" style="font-size:26px;">40%</div>
+            <div class="kd">of organizations are <b>adding</b> jobs because of AI; only <b>8%</b> are cutting them.</div>
+          </div>
+        </div>
+        <div class="anim d4 t-note" style="margin-top:18px;text-align:center;">Weigh the worry against the hope yourself &mdash; in the next live demo.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 38 · TOOL · AI & JOBS ============ -->
+    <section class="slide" id="s38">
+      <div style="position:absolute;left:74px;right:74px;top:48px;">
+        <div class="row between center anim">
+          <div class="demo-badge"><span class="dot"></span>Live Demo &nbsp;·&nbsp; Weigh it</div>
+          <div class="howto"><span class="k">REVEAL</span> the evidence finding by finding &mdash; then judge for yourself</div>
+        </div>
+        <div class="anim d1" style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;margin-top:14px;">AI &amp; Jobs &mdash; Worry vs. Hope</div>
+      </div>
+      <div class="demo-stage compact anim d2">
+        <div class="aij-wrap">
+          <div class="aij-head">
+            <div style="font-size:14px;color:var(--ink-soft);" id="aijStatus">The studies disagree. Reveal the evidence one finding at a time.</div>
+            <button class="btn" id="aijReveal">Reveal evidence &#8594;</button>
+          </div>
+          <div class="aij-body">
+            <div class="aij-col aij-worry" id="aijWorryCol">
+              <div class="ach"><div class="aci">&#128543;</div><div><div class="act">The worry</div><div class="acs">&ldquo;AI will take jobs&rdquo;</div></div></div>
+              <div id="aijWorry"></div>
+            </div>
+            <div class="aij-col aij-hope" id="aijHopeCol">
+              <div class="ach"><div class="aci">&#128522;</div><div><div class="act">The hope</div><div class="acs">&ldquo;AI will create jobs&rdquo;</div></div></div>
+              <div id="aijHope"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 39 · DIVIDER 1-5 ============ -->
+    <section class="slide dark-bg" id="s39">
+      <div class="dotgrid"></div>
+      <div class="pad" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="row center anim" style="gap:18px;">
+          <div class="bignum">05</div>
+          <div>
+            <div class="eyebrow on-dark">Learning Objective 1-5</div>
+            <div style="font-family:var(--font-mono);font-size:13px;color:var(--lavender);margin-top:8px;letter-spacing:.05em;">From chapter to job offer</div>
+          </div>
+        </div>
+        <h2 class="anim d2" style="font-size:50px;margin-top:30px;max-width:880px;">How will MIS help my career?</h2>
+        <div class="accent-bar anim d2" style="background:var(--gold);"></div>
+        <div class="lead anim d3" style="margin-top:22px;max-width:740px;">Here's how Chapter 1 maps to a real entry-level role &mdash; a financial client support and sales assistant.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 40 · JOB PROFILE ============ -->
+    <section class="slide" id="s40">
+      <div class="pad">
+        <div class="eyebrow anim">Career Opportunities &nbsp;·&nbsp; a real job description</div>
+        <div class="h2 anim d1" style="margin-top:14px;">Financial Client Support &amp; Sales Assistant</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:22px;gap:22px;">
+          <div>
+            <div class="card" style="padding:18px 22px;">
+              <div style="font-size:13px;font-weight:700;color:var(--blueberry);">&#127970; The company</div>
+              <div style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;line-height:1.55;"><b>Power Financial Analytics Data Services</b> &mdash; data &amp; software for the financial industry, with <b>1,600 employees</b> and offices from Frankfurt to Cape Town.</div>
+            </div>
+            <div class="card" style="padding:18px 22px;margin-top:14px;">
+              <div style="font-size:13px;font-weight:700;color:var(--blueberry);">&#128221; What you'd do</div>
+              <ul class="blist" style="margin-top:8px;">
+                <li>Support the analytics applications</li>
+                <li>Help build custom models &amp; screens</li>
+                <li>Train clients on-site and at seminars</li>
+                <li>Provide expert consultation by phone &amp; on site</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="padding:18px 22px;border-top:3px solid var(--gold);">
+              <div style="font-size:13px;font-weight:700;color:var(--gold-deep);">&#9989; What they want</div>
+              <ul class="blist" style="margin-top:8px;">
+                <li>Recent grad &mdash; finance, <b>MIS</b>, economics, accounting or math</li>
+                <li>Interest in financial markets</li>
+                <li>Sound working knowledge of <b>spreadsheets</b></li>
+                <li>Strong communication &amp; interpersonal skills</li>
+              </ul>
+            </div>
+            <div class="card" style="padding:18px 22px;margin-top:14px;background:var(--mist);">
+              <div style="font-size:13px;font-weight:700;color:var(--blueberry);">&#128161; Author tips</div>
+              <div style="font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.55;">Research the firm and its products. Bring <b>spreadsheet examples</b> and writing from your digital portfolio that show you solved a real business problem.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 41 · UPS DIVIDER ============ -->
+    <section class="slide dark-bg" id="s41">
+      <div class="dotgrid"></div>
+      <div class="pad" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="row center anim" style="gap:18px;">
+          <div class="bignum" style="font-size:80px;">&#128666;</div>
+          <div>
+            <div class="eyebrow on-dark">Interactive Session: Technology</div>
+            <div style="font-family:var(--font-mono);font-size:13px;color:var(--lavender);margin-top:8px;letter-spacing:.05em;">The chapter's anchor case</div>
+          </div>
+        </div>
+        <h2 class="anim d2" style="font-size:46px;margin-top:28px;max-width:900px;">UPS competes globally with information technology</h2>
+        <div class="accent-bar anim d2" style="background:var(--gold);"></div>
+        <div class="lead anim d3" style="margin-top:22px;max-width:760px;">From two teenagers with two bicycles and one phone in 1907 &mdash; to <b style="color:#fff;">5.1 billion packages</b> a year across 220+ countries, powered by systems.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 42 · UPS COMPETES ============ -->
+    <section class="slide" id="s42">
+      <div class="pad">
+        <div class="eyebrow anim">Best service, lowest rates &mdash; since 1907</div>
+        <div class="h2 anim d1" style="margin-top:14px;">The technology behind every UPS package</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g4 anim d2" style="margin-top:22px;gap:14px;">
+          <div class="card" style="padding:16px 18px;"><div class="kt">Packages / year</div><div class="kn">5.1B</div><div class="kd">in 220+ countries &amp; territories</div></div>
+          <div class="card" style="padding:16px 18px;"><div class="kt">Employees</div><div class="kn">454k+</div><div class="kd">and 119,000+ vehicles</div></div>
+          <div class="card" style="padding:16px 18px;"><div class="kt">IT spend / year</div><div class="kn">$1B+</div><div class="kd">to keep service high, costs low</div></div>
+          <div class="card" style="padding:16px 18px;"><div class="kt">Route savings</div><div class="kn">$400M</div><div class="kd">per year &mdash; one mile per driver</div></div>
+        </div>
+        <div class="grid g2 anim d3" style="margin-top:18px;gap:20px;">
+          <div class="card" style="padding:18px 22px;">
+            <div style="font-size:13px;font-weight:700;color:var(--blueberry);">&#128241; DIAD &mdash; Delivery Information Acquisition Device</div>
+            <div style="font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.5;">The handheld each driver picks up. Downloads the day's route, captures signatures, and feeds tracking data to UPS's network &mdash; on the web in under <b>60 seconds</b>.</div>
+          </div>
+          <div class="card" style="padding:18px 22px;">
+            <div style="font-size:13px;font-weight:700;color:var(--blueberry);">&#128506;&#65039; ORION &mdash; routing software</div>
+            <div style="font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.5;">Dispatchers in Mahwah, NJ &amp; Alpharetta, GA build the most efficient route per driver &mdash; weighing traffic, weather &amp; every stop across 55,000 US routes.</div>
+          </div>
+        </div>
+        <div class="anim d4 t-note" style="margin-top:16px;text-align:center;">Follow a package through the whole network in the next live demo.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 43 · TOOL · UPS TRACKING ============ -->
+    <section class="slide" id="s43">
+      <div style="position:absolute;left:74px;right:74px;top:48px;">
+        <div class="row between center anim">
+          <div class="demo-badge"><span class="dot"></span>Live Demo &nbsp;·&nbsp; Track it</div>
+          <div class="howto"><span class="k">SHIP</span> a package and watch it move through UPS's information system</div>
+        </div>
+        <div class="anim d1" style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;margin-top:14px;">UPS Package Tracking Simulator</div>
+      </div>
+      <div class="demo-stage compact anim d2">
+        <div class="ups-wrap">
+          <div class="ups-head">
+            <div style="font-size:14px;color:var(--ink-soft);" id="upsLabel">A package travels from a printed label to the customer's door. Press <b>Ship</b>.</div>
+            <button class="btn" id="upsShip">&#128230; Ship a package</button>
+          </div>
+          <div class="ups-track">
+            <div class="ups-pkg" id="upsPkg">&#128230;</div>
+            <div class="ups-line" id="upsLine"></div>
+          </div>
+          <div class="ups-status" id="upsStatus"><div class="stled"></div><div class="sttx">Idle &mdash; ready to ship.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 44 · UPS CLASHES ============ -->
+    <section class="slide" id="s44">
+      <div class="pad">
+        <div class="eyebrow anim">Business Problem-Solving Case</div>
+        <div class="h2 anim d1" style="margin-top:14px;">When new technology clashes with old ways of working</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:22px;gap:20px;">
+          <div class="card" style="padding:20px 22px;border-top:4px solid var(--alert);background:linear-gradient(180deg,#fff,#FFF7F7);">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--ink);">&#128300; Mesquite, TX &mdash; the old way</div>
+            <div style="font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.5;">A <b>30-year-old analog panel</b> with red &amp; green lights. ~50 workers hand-sort packages across nine belts. Each package gets <b>4 &ldquo;touches,&rdquo;</b> each risking error.</div>
+            <div class="row" style="gap:20px;margin-top:14px;">
+              <div><div class="kn" style="font-size:24px;color:var(--alert);">1,170</div><div class="kd">workers to process the volume</div></div>
+              <div><div class="kn" style="font-size:24px;color:var(--alert);">40k/hr</div><div class="kd">pieces &mdash; errors add up fast</div></div>
+            </div>
+          </div>
+          <div class="card" style="padding:20px 22px;border-top:4px solid var(--success);background:linear-gradient(180deg,#fff,#F4FBF8);">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--ink);">&#129302; Fort Worth, TX &mdash; automated</div>
+            <div style="font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.5;">Six-sided scanners, automatic sorting, a control room of live video feeds. Software reroutes around jams with <b>no human element</b> &mdash; and generates data to optimize routes.</div>
+            <div class="row" style="gap:20px;margin-top:14px;">
+              <div><div class="kn" style="font-size:24px;color:var(--success);">750</div><div class="kd">workers &mdash; same daily volume</div></div>
+              <div><div class="kn" style="font-size:24px;color:var(--success);">96%</div><div class="kd">of FedEx ground already automated</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="anim d3" style="margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:240px;background:var(--blueberry);border-radius:13px;padding:15px 20px;color:#fff;font-size:13.5px;line-height:1.5;"><b style="color:var(--gold);">$20 billion</b> investment planned 2019&ndash;2022 &mdash; including seven &ldquo;super hubs&rdquo; that sort 30% more efficiently.</div>
+          <div style="flex:1;min-width:240px;background:var(--mist);border-radius:13px;padding:15px 20px;font-size:13.5px;color:var(--ink-soft);line-height:1.5;"><b>The tension:</b> UPS is unionized &mdash; the Teamsters represent 260,000 workers and oppose tech that performs the same work with fewer people.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 45 · UPS QUESTIONS ============ -->
+    <section class="slide" id="s45">
+      <div class="pad" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="eyebrow anim">Case study &mdash; think it through</div>
+        <div class="h2 anim d1" style="margin-top:14px;max-width:900px;">Analyzing the UPS cases with the framework</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g2 anim d2" style="margin-top:24px;gap:16px;">
+          <div class="qcard"><div class="qn">QUESTION 1</div><div class="qx">What are the <b>inputs, processing, and outputs</b> of UPS's package tracking system?</div></div>
+          <div class="qcard"><div class="qn">QUESTION 2</div><div class="qx">What <b>technologies</b> does UPS use, and how do they connect to its business strategy?</div></div>
+          <div class="qcard"><div class="qn">QUESTION 3</div><div class="qx">What strategic <b>business objectives</b> do UPS's information systems address?</div></div>
+          <div class="qcard"><div class="qn">QUESTION 4</div><div class="qx">Is UPS's problem a <b>people, organizational, or management</b> problem? Was automation a successful solution?</div></div>
+        </div>
+        <div class="anim d3" style="margin-top:20px;background:var(--mist);border-radius:13px;padding:16px 22px;font-size:14px;color:var(--ink-soft);line-height:1.55;">
+          <b style="color:var(--blueberry);">A starting point:</b> UPS combines low cost with superior service. Its systems serve operational excellence, customer intimacy, improved decision making, and survival &mdash; and without them, service would collapse under e-commerce volume.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 46 · GLOSSARY ============ -->
+    <section class="slide" id="s46">
+      <div class="pad">
+        <div class="eyebrow anim">Key terms &nbsp;·&nbsp; the vocabulary of Chapter 1</div>
+        <div class="h2 anim d1" style="margin-top:14px;">The words that matter</div>
+        <div class="accent-bar anim d1"></div>
+        <div class="grid g3 anim d2" style="margin-top:22px;gap:14px;">
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">Information system (IS)</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">Interrelated components that collect, process, store &amp; distribute information.</div></div>
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">Information technology (IT)</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">All the hardware &amp; software a firm needs to meet its objectives.</div></div>
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">Data vs. Information</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">Raw facts vs. facts shaped into a meaningful, useful form.</div></div>
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">Feedback</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">Output returned to people to help evaluate or correct the input.</div></div>
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">Business processes</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">Logically related tasks &amp; behaviors for accomplishing work.</div></div>
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">Culture</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">Shared assumptions &amp; values &mdash; often embedded in a firm's systems.</div></div>
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">Critical thinking</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">Sustained suspension of judgment with awareness of alternatives.</div></div>
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">Change management</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">Techniques to bring about successful change in a business.</div></div>
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">IT infrastructure</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">The shared technology platform on which systems are built.</div></div>
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">Internet · intranet · extranet</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">The global network; internal corporate networks; and those extended to outsiders.</div></div>
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">Business model</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">How a company produces, delivers &amp; sells to create wealth.</div></div>
+          <div class="card" style="padding:15px 17px;"><div style="font-weight:800;font-size:14.5px;color:var(--blueberry);">MIS literacy</div><div style="font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.45;">Behavioral + technical understanding &mdash; beyond computer literacy.</div></div>
+        </div>
+        <div class="anim d4 t-note" style="margin-top:16px;text-align:center;">Ready to test it? The final live demo is a scored knowledge check.</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 47 · TOOL · QUIZ ============ -->
+    <section class="slide" id="s47">
+      <div style="position:absolute;left:74px;right:74px;top:48px;">
+        <div class="row between center anim">
+          <div class="demo-badge"><span class="dot"></span>Live Demo &nbsp;·&nbsp; Test yourself</div>
+          <div class="howto"><span class="k">ANSWER</span> eight questions &mdash; get instant feedback and a final score</div>
+        </div>
+        <div class="anim d1" style="font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--ink);line-height:1.1;margin-top:14px;">Chapter 1 Knowledge Check</div>
+      </div>
+      <div class="demo-stage compact anim d2">
+        <div class="quiz-wrap">
+          <div class="quiz-head">
+            <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--slate);letter-spacing:.08em;">KNOWLEDGE CHECK</div>
+            <div class="quiz-prog" id="quizProg"></div>
+          </div>
+          <div class="quiz-body" id="quizBody"></div>
+          <div class="quiz-foot" id="quizFoot"></div>
+          <div class="quiz-result" id="quizResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 48 · CLOSING ============ -->
+    <section class="slide dark-bg" id="s48">
+      <div class="dotgrid"></div>
+      <div class="pad" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="eyebrow on-dark anim">Chapter 1 &nbsp;·&nbsp; Wrap-up</div>
+        <h2 class="anim d1" style="font-size:44px;margin-top:18px;max-width:900px;">Information systems are the foundation of doing business today</h2>
+        <div class="accent-bar anim d1" style="background:var(--gold);"></div>
+        <div class="grid g2 anim d2" style="margin-top:26px;gap:30px;max-width:1000px;">
+          <div>
+            <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;"><div style="color:var(--gold);font-size:18px;">&#9654;</div><div style="color:var(--lavender-soft);font-size:14.5px;line-height:1.5;">Firms invest in systems for <b style="color:#fff;">six objectives</b> &mdash; operational excellence, new products, intimacy, decisions, advantage &amp; survival.</div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;"><div style="color:var(--gold);font-size:18px;">&#9654;</div><div style="color:var(--lavender-soft);font-size:14.5px;line-height:1.5;">An IS turns <b style="color:#fff;">data into information</b> through input, processing &amp; output &mdash; with feedback.</div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="color:var(--gold);font-size:18px;">&#9654;</div><div style="color:var(--lavender-soft);font-size:14.5px;line-height:1.5;">Every system has <b style="color:#fff;">three dimensions</b>: organizations, people &amp; technology.</div></div>
+          </div>
+          <div>
+            <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;"><div style="color:var(--gold);font-size:18px;">&#9654;</div><div style="color:var(--lavender-soft);font-size:14.5px;line-height:1.5;">Solve problems with a <b style="color:#fff;">four-step method</b> &mdash; and treat it as a continuous process.</div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;"><div style="color:var(--gold);font-size:18px;">&#9654;</div><div style="color:var(--lavender-soft);font-size:14.5px;line-height:1.5;"><b style="color:#fff;">Every major</b> &mdash; accounting to marketing &mdash; now depends on information systems.</div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="color:var(--gold);font-size:18px;">&#9654;</div><div style="color:var(--lavender-soft);font-size:14.5px;line-height:1.5;"><b style="color:#fff;">PCL &amp; UPS</b> show systems turning paper-bound work into competitive advantage.</div></div>
+          </div>
+        </div>
+        <div class="anim d4" style="margin-top:36px;display:flex;align-items:center;gap:14px;">
+          <div style="font-family:var(--font-display);font-weight:800;font-size:20px;color:#fff;">Thank you</div>
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--lavender);opacity:.6;"></div>
+          <div style="font-size:14px;color:var(--lavender);">11 live demos &nbsp;·&nbsp; 48 slides &nbsp;·&nbsp; Essentials of MIS, Ch. 1</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- NAV CHROME -->
+    <div class="zone left" data-nav="prev"></div>
+    <div class="zone right" data-nav="next"></div>
+    <div id="nav"><div id="progress"></div></div>
+    <div id="arrows">
+      <button class="navbtn" data-nav="prev" aria-label="Previous slide">&#8249;</button>
+      <button class="navbtn" data-nav="next" aria-label="Next slide">&#8250;</button>
+    </div>
+    <div id="counter">01 / 48</div>
+    <div id="khint"><span class="k">&#8592;</span><span class="k">&#8594;</span> arrow keys to navigate &nbsp;·&nbsp; click left / right edges</div>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+
+  /* ===================== SCALE ENGINE ===================== */
+  function fit(){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var s = Math.min(vw/1280, vh/720);
+    var stage = document.getElementById('stage');
+    if(stage) stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+
+  /* ===================== NAVIGATION ===================== */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var idx = 0;
+  var progress = document.getElementById('progress');
+  var counter = document.getElementById('counter');
+  var khint = document.getElementById('khint');
+  var hintGone = false;
+
+  function pad2(n){ return (n<10?'0':'') + n; }
+  function show(n){
+    n = Math.max(0, Math.min(total-1, n));
+    if(slides[idx]) slides[idx].classList.remove('active');
+    idx = n;
+    if(slides[idx]) slides[idx].classList.add('active');
+    if(progress) progress.style.width = ((idx+1)/total*100) + '%';
+    if(counter) counter.textContent = pad2(idx+1) + ' / ' + pad2(total);
+  }
+  function next(){ if(idx < total-1) show(idx+1); }
+  function prev(){ if(idx > 0) show(idx-1); }
+  function killHint(){ if(!hintGone && khint){ khint.style.opacity='0'; hintGone=true; } }
+
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if(k==='ArrowRight' || k==='PageDown' || k===' ' || k==='Spacebar'){ e.preventDefault(); next(); killHint(); }
+    else if(k==='ArrowLeft' || k==='PageUp'){ e.preventDefault(); prev(); killHint(); }
+    else if(k==='Home'){ e.preventDefault(); show(0); killHint(); }
+    else if(k==='End'){ e.preventDefault(); show(total-1); killHint(); }
+  });
+  document.querySelectorAll('[data-nav]').forEach(function(el){
+    el.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      var d = el.getAttribute('data-nav');
+      if(d==='next') next(); else if(d==='prev') prev();
+      killHint();
+    });
+  });
+
+  /* ===================== HELPERS ===================== */
+  function animateCount(el, target, money, dur){
+    dur = dur || 850;
+    var start = null;
+    function step(ts){
+      if(start===null) start = ts;
+      var t = Math.min(1, (ts-start)/dur);
+      var ease = 1 - Math.pow(1-t, 3);
+      var v = target * ease;
+      el.textContent = money
+        ? ('$' + v.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}))
+        : Math.round(v).toLocaleString('en-US');
+      if(t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ===================== TOOL 1: PCL BEFORE/AFTER ===================== */
+  function initPCL(){
+    var sw = document.getElementById('pclSwitch');
+    var grid = document.getElementById('pclGrid');
+    var foot = document.getElementById('pclFoot');
+    if(!sw || !grid || !foot) return;
+    var data = {
+      paper: { cls:'pcl-paper', metrics:[
+        {ic:'\u23F1\uFE0F', bg:'rgba(255,107,107,.14)', lab:'Document update lag', val:'30\u201340 days', sub:'Paper change forms crawl to decision makers', bar:14},
+        {ic:'\uD83D\uDCC2', bg:'rgba(255,107,107,.14)', lab:'Plan access', val:'On-site only', sub:'Blueprints sit in a trailer full of paper', bar:20},
+        {ic:'\uD83C\uDFB2', bg:'rgba(255,107,107,.14)', lab:'Basis for decisions', val:'Gut feel', sub:'Data is stale by the time it arrives', bar:26},
+        {ic:'\uD83D\uDCBE', bg:'rgba(255,107,107,.14)', lab:'Data backup cost', val:'Full cost', sub:'On-premise duplication & storage', bar:100}
+      ], foot:'<b>Paper-based PCL:</b> up to 800 active projects, documentation falling out of date, and decisions made &ldquo;from the gut.&rdquo;'},
+      digital: { cls:'pcl-digital', metrics:[
+        {ic:'\u26A1', bg:'rgba(35,181,133,.14)', lab:'Document update lag', val:'Real-time', sub:'One live set of files for everyone (PDC)', bar:100},
+        {ic:'\uD83D\uDCF1', bg:'rgba(35,181,133,.14)', lab:'Plan access', val:'Any device', sub:'Phones, tablets & kiosks on every job site', bar:100},
+        {ic:'\uD83D\uDCCA', bg:'rgba(35,181,133,.14)', lab:'Basis for decisions', val:'Live data', sub:'Real-time analytics dashboard on Azure', bar:95},
+        {ic:'\u2601\uFE0F', bg:'rgba(35,181,133,.14)', lab:'Data backup cost', val:'\u221280%', sub:'Microsoft Azure cloud backup', bar:20}
+      ], foot:'<b>Digital PCL:</b> electronic plan rooms, always-updated blueprints, and a real-time analytics dashboard in the cloud.'}
+    };
+    function render(mode){
+      var d = data[mode];
+      var barc = (mode==='paper') ? 'var(--alert)' : 'var(--success)';
+      grid.className = 'pcl-grid ' + d.cls;
+      grid.innerHTML = d.metrics.map(function(m){
+        return '<div class="pcl-metric">' +
+          '<div class="ic" style="background:'+m.bg+'">'+m.ic+'</div>' +
+          '<div class="lab">'+m.lab+'</div>' +
+          '<div class="val">'+m.val+'</div>' +
+          '<div class="sub">'+m.sub+'</div>' +
+          '<div class="bar"><i style="width:0%;background:'+barc+'"></i></div>' +
+        '</div>';
+      }).join('');
+      foot.innerHTML = d.foot;
+      requestAnimationFrame(function(){
+        var bars = grid.querySelectorAll('.bar i');
+        d.metrics.forEach(function(m,i){ if(bars[i]) bars[i].style.width = m.bar + '%'; });
+      });
+    }
+    sw.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        sw.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+        render(b.getAttribute('data-mode'));
+      });
+    });
+    render('paper');
+  }
+
+  /* ===================== TOOL 2: GLOBALIZATION ===================== */
+  function initGlob(){
+    var grid = document.getElementById('globGrid');
+    var count = document.getElementById('globCount');
+    if(!grid || !count) return;
+    var cards = [
+      {gt:'US economy from foreign trade', gv:'30%', gd:'Up from about 11% in the 1980s \u2014 and rising every year.'},
+      {gt:'Europe & Asia foreign trade', gv:'50%+', gd:'Even more dependent on imports and exports than the US.'},
+      {gt:'Intel revenue from overseas', gv:'>50%', gd:'A typical US tech firm now earns most of its money abroad.'},
+      {gt:'US toys made in China', gv:'80%', gd:'Global supply chains stretch around the planet.'},
+      {gt:'US factory jobs lost', gv:'2.5M', gd:'Manufacturing jobs displaced over roughly 15 years.'},
+      {gt:'New US jobs created (2018)', gv:'2.6M', gd:'A flat world destroys some jobs and creates others.'}
+    ];
+    var revealed = 0;
+    grid.innerHTML = cards.map(function(c,i){
+      return '<div class="glob-card" data-v="'+c.gv+'">' +
+        '<div class="tapme">TAP</div>' +
+        '<div class="gt">'+c.gt+'</div>' +
+        '<div class="gv">?</div>' +
+        '<div class="gd">'+c.gd+'</div>' +
+      '</div>';
+    }).join('');
+    function update(){ count.textContent = revealed + ' / ' + cards.length + ' revealed'; }
+    grid.querySelectorAll('.glob-card').forEach(function(card){
+      card.addEventListener('click', function(){
+        if(card.classList.contains('lit')) return;
+        card.classList.add('lit');
+        card.querySelector('.gv').textContent = card.getAttribute('data-v');
+        revealed++; update();
+      });
+    });
+    update();
+  }
+
+  /* ===================== TOOL 3: SIX OBJECTIVES EXPLORER ===================== */
+  function initObj(){
+    var rail = document.getElementById('objRail');
+    var detail = document.getElementById('objDetail');
+    if(!rail || !detail) return;
+    var objs = [
+      {t:'Operational Excellence', d:'Improve efficiency to attain higher profitability \u2014 better practices plus the technology to enforce them.', exh:'Real company', exco:'Walmart', exd:'Its Retail Link system links suppliers to every store; a sale instantly triggers a replacement shipment.', num:'$600', cap:'sales per square foot (Target: $300)'},
+      {t:'New Products & Business Models', d:'Use systems to create new products, services, and entirely new ways of doing business.', exh:'Real company', exco:'Apple', exd:'The iPod + iTunes model turned music into legal downloads \u2014 then came the iPhone and iPad.', num:'1B+', cap:'songs sold, redefining an industry'},
+      {t:'Customer & Supplier Intimacy', d:'Serve customers well and they return; engage suppliers and costs fall. Systems make both possible.', exh:'Real company', exco:'TAL Apparel', exd:'A shirt sale in the US pings Hong Kong instantly \u2014 TAL makes 1 in 8 US dress shirts with near-zero surplus.', num:'1 in 8', cap:'US dress shirts, made & shipped direct'},
+      {t:'Improved Decision Making', d:'Real-time data replaces forecasts and guesswork, cutting over- and under-production.', exh:'Real company', exco:'Verizon', exd:'A web dashboard shows complaints, network performance, and outages in real time so crews respond instantly.', num:'Real-time', cap:'view of the entire network'},
+      {t:'Competitive Advantage', d:'Doing things better, charging less, and responding in real time usually means pulling ahead of rivals.', exh:'Industry leaders', exco:'Apple \u00B7 Walmart \u00B7 UPS', exd:'Each dominates its market because it knows how to use information systems for advantage.', num:'#1', cap:'in their industries, powered by IS'},
+      {t:'Survival', d:'Sometimes systems are a necessity \u2014 driven by industry change or by law and regulation.', exh:'Regulation example', exco:'Sarbanes\u2013Oxley', exd:'Firms must retain audit records and emails. Toxic Substances rules reach 30 years; SOX, 5 years.', num:'5 yrs', cap:'mandatory record retention (SOX)'}
+    ];
+    function render(i){
+      var o = objs[i];
+      detail.innerHTML =
+        '<div class="oh">'+o.t+'</div>' +
+        '<div class="od">'+o.d+'</div>' +
+        '<div class="obj-ex">' +
+          '<div class="exh">'+o.exh+'</div>' +
+          '<div class="exco">'+o.exco+'</div>' +
+          '<div class="exd">'+o.exd+'</div>' +
+          '<div class="obj-stat"><span class="num">'+o.num+'</span><span class="cap">'+o.cap+'</span></div>' +
+        '</div>';
+      rail.querySelectorAll('.obj-btn').forEach(function(b,bi){ b.classList.toggle('on', bi===i); });
+    }
+    rail.innerHTML = objs.map(function(o,i){
+      return '<button class="obj-btn" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span class="t">'+o.t+'</span></button>';
+    }).join('');
+    rail.querySelectorAll('.obj-btn').forEach(function(b){
+      b.addEventListener('click', function(){ render(parseInt(b.getAttribute('data-i'),10)); });
+    });
+    render(0);
+  }
+
+  /* ===================== TOOL 4: DATA -> INFORMATION ===================== */
+  function initDX(){
+    var sel = document.getElementById('dxSel');
+    var dataEl = document.getElementById('dxData');
+    var info = document.getElementById('dxInfo');
+    var runBtn = document.getElementById('dxRun');
+    var hint = document.getElementById('dxHint');
+    if(!sel || !dataEl || !info || !runBtn) return;
+    var products = {
+      soap:  {code:'331', name:'Brite Dish Soap', price:1.29, units:7156, ytd:9231.24},
+      coffee:{code:'863', name:'BL Hill Coffee',  price:4.69, units:3171, ytd:14872.55},
+      ham:   {code:'663', name:'Country Ham',     price:3.29, units:1946, ytd:6402.18},
+      cat:   {code:'173', name:'Meow Cat Food',   price:0.79, units:3950, ytd:3120.41}
+    };
+    var order = ['soap','coffee','ham','cat'];
+    sel.innerHTML = order.map(function(k){ return '<option value="'+k+'">'+products[k].name+'</option>'; }).join('');
+
+    function rawRows(key){
+      var noise = order.filter(function(k){ return k!==key; });
+      var pattern = [key, noise[0], key, noise[1], key, noise[0], noise[2], key, key, noise[1], key, noise[2], key];
+      return pattern.map(function(k){ var p = products[k]; return {code:p.code, name:p.name, price:p.price, lit:(k===key)}; });
+    }
+    function renderRaw(key){
+      var rows = rawRows(key);
+      var html = '<div class="dx-row h"><span class="c1">CODE</span><span class="c2">ITEM</span><span class="c3">PRICE</span></div>';
+      html += rows.map(function(r){
+        return '<div class="dx-row'+(r.lit?' lit':'')+'"><span class="c1">'+r.code+'</span><span class="c2">'+r.name+'</span><span class="c3">'+r.price.toFixed(2)+'</span></div>';
+      }).join('');
+      dataEl.innerHTML = html;
+    }
+    function renderEmpty(){
+      info.innerHTML = '<div class="dx-empty"><div class="em">\uD83D\uDCCA</div>Press <b>Process data</b> to turn these raw scans into information a manager can use.</div>';
+    }
+    function process(key){
+      var p = products[key];
+      info.innerHTML =
+        '<div class="dx-result">' +
+          '<div style="font-size:12px;color:var(--slate);font-weight:700;">Sales Region: Northwest \u00B7 Store #122</div>' +
+          '<div class="dx-bigstat" style="margin-top:12px;"><div class="bl">'+p.name+' \u2014 units sold YTD</div><div class="bn units">0</div></div>' +
+          '<div class="dx-bigstat" style="margin-top:12px;"><div class="bl">Year-to-date sales</div><div class="bn money">$0</div></div>' +
+        '</div>';
+      requestAnimationFrame(function(){
+        var r = info.querySelector('.dx-result'); if(r) r.classList.add('show');
+        var u = info.querySelector('.bn.units'); if(u) animateCount(u, p.units, false);
+        var m = info.querySelector('.bn.money'); if(m) animateCount(m, p.ytd, true);
+      });
+    }
+    sel.addEventListener('change', function(){ renderRaw(sel.value); renderEmpty(); if(hint) hint.textContent='Same scans, new product \u2014 now process them.'; });
+    runBtn.addEventListener('click', function(){ process(sel.value); if(hint) hint.textContent='Totaled & organized \u2014 that\u2019s information.'; });
+    renderRaw(order[0]); renderEmpty();
+  }
+
+  /* ===================== TOOL 5: IPO SIMULATOR ===================== */
+  function initIPO(){
+    var track = document.getElementById('ipoTrack');
+    var fb = document.getElementById('ipoFb');
+    var runBtn = document.getElementById('ipoRun');
+    var status = document.getElementById('ipoStatus');
+    if(!track || !fb || !runBtn) return;
+    var stages = [
+      {ic:'\uD83D\uDCE5', t:'Input', cap:'capture raw data', items:['Pkg ID: 1Z9\u2026','Origin: Chicago','Weight: 4.2 lb','Dest: Austin, TX']},
+      {ic:'\u2699\uFE0F', t:'Processing', cap:'classify & calculate', items:['Validate label','Calc route & ETA','Assign to truck #42']},
+      {ic:'\uD83D\uDCE4', t:'Output', cap:'deliver information', items:['Tracking page live','ETA: today 4:50pm','Driver manifest ready']}
+    ];
+    function build(){
+      var html = '';
+      stages.forEach(function(s,i){
+        html += '<div class="ipo-stage">' +
+          '<div class="sh"><div class="si">'+s.ic+'</div><div><div class="st">'+s.t+'</div><div class="scap">'+s.cap+'</div></div></div>' +
+          '<div class="scon">' + s.items.map(function(it){ return '<div class="item">'+it+'</div>'; }).join('') + '</div>' +
+        '</div>';
+        if(i < stages.length-1) html += '<div class="ipo-conn">\u2192</div>';
+      });
+      track.innerHTML = html;
+      fb.innerHTML = '<div class="fbi">\u21BB</div><div><b>Feedback</b> \u2014 delivery confirmation returns to the system to correct addresses and improve future routing.</div>';
+    }
+    var running = false;
+    function run(){
+      if(running) return; running = true; runBtn.disabled = true;
+      var st = track.querySelectorAll('.ipo-stage');
+      var cn = track.querySelectorAll('.ipo-conn');
+      st.forEach(function(s){ s.classList.remove('active','done'); s.querySelectorAll('.item').forEach(function(it){ it.classList.remove('in'); }); });
+      cn.forEach(function(c){ c.classList.remove('flow'); });
+      fb.classList.remove('on');
+      var seq = [];
+      stages.forEach(function(s,i){ seq.push({type:'stage', i:i}); if(i<stages.length-1) seq.push({type:'conn', i:i}); });
+      var step = 0;
+      if(status) status.innerHTML = 'Data entering the system\u2026';
+      function tick(){
+        if(step >= seq.length){
+          st.forEach(function(s){ s.classList.remove('active'); s.classList.add('done'); });
+          fb.classList.add('on');
+          if(status) status.innerHTML = '<b>Complete.</b> Raw data became useful information \u2014 and feedback loops back in.';
+          running = false; runBtn.disabled = false; return;
+        }
+        var s = seq[step];
+        if(s.type==='stage'){
+          for(var j=0;j<s.i;j++){ st[j].classList.remove('active'); st[j].classList.add('done'); }
+          var stage = st[s.i]; stage.classList.add('active');
+          var items = stage.querySelectorAll('.item');
+          items.forEach(function(it,ii){ setTimeout(function(){ it.classList.add('in'); }, ii*120); });
+          if(status) status.innerHTML = stages[s.i].t + '\u2026';
+          step++; setTimeout(tick, 680 + items.length*120);
+        } else {
+          cn[s.i].classList.add('flow'); step++;
+          setTimeout(function(){ cn[s.i].classList.remove('flow'); tick(); }, 640);
+        }
+      }
+      tick();
+    }
+    build();
+    runBtn.addEventListener('click', run);
+  }
+
+  /* ===================== TOOL 6: PEOPLE-ORG-TECH BALANCER ===================== */
+  function initPOT(){
+    var dims = { org:document.getElementById('potOrg'), people:document.getElementById('potPeople'), tech:document.getElementById('potTech') };
+    var circ = { org:document.getElementById('potCircO'), people:document.getElementById('potCircP'), tech:document.getElementById('potCircT') };
+    var core = document.getElementById('potCore');
+    var status = document.getElementById('potStatus');
+    if(!dims.org || !core || !status) return;
+    var state = { org:false, people:false, tech:false };
+    function update(){
+      var on = 0;
+      Object.keys(state).forEach(function(k){
+        dims[k].classList.toggle('on', state[k]);
+        circ[k].classList.toggle('lit', state[k]);
+        if(state[k]) on++;
+      });
+      var win = (on===3);
+      core.classList.toggle('win', win);
+      if(win){
+        status.className = 'pot-status win';
+        status.innerHTML = '<div class="ps-ic">\u2705</div><div class="ps-t">Working information system</div><div class="ps-d">People, organization & technology together \u2014 this is where a real IS lives.</div>';
+      } else {
+        status.className = 'pot-status';
+        var t = on===0 ? 'Incomplete system' : (on + ' of 3 dimensions');
+        var d = on===0 ? 'Switch all three on to form a working information system.'
+              : (on===1 ? 'A start \u2014 but one dimension alone is just a tool, not a system.'
+              : 'Almost \u2014 a real information system needs all three working together.');
+        status.innerHTML = '<div class="ps-ic">\uD83E\uDDE9</div><div class="ps-t">'+t+'</div><div class="ps-d">'+d+'</div>';
+      }
+    }
+    Object.keys(dims).forEach(function(k){
+      dims[k].addEventListener('click', function(){ state[k] = !state[k]; update(); });
+    });
+    update();
+  }
+
+  /* ===================== TOOL 7: 4-STEP PROBLEM SOLVING ===================== */
+  function initPS(){
+    var stepsEl = document.getElementById('psSteps');
+    var body = document.getElementById('psBody');
+    if(!stepsEl || !body) return;
+    var steps = [
+      {name:'Problem ID',
+       scn:'<b>Step 1 \u2014 Problem Identification.</b> Before fixing anything, agree on what the real problem is and what is causing it.',
+       q:'A retailer\u2019s warehouse keeps over- and under-stocking items, and managers blame each other. What is the right first move?',
+       opts:[
+         {t:'Buy new warehouse software immediately', ok:false, fb:'Jumping to a solution before defining the problem is the most common error in problem solving.'},
+         {t:'Examine the data and processes to find why stock levels are wrong', ok:true, fb:'Identify the problem and its organizational, technology, and people causes first.'},
+         {t:'Fire the warehouse manager', ok:false, fb:'That assumes a people problem without evidence. Suspend judgment and investigate first.'}
+       ]},
+      {name:'Solution Design',
+       scn:'<b>Step 2 \u2014 Solution Design.</b> Good solutions usually blend technology with organizational and people change \u2014 and you should design several.',
+       q:'You find the inventory data is outdated because it is entered by hand once a day. How should you design solutions?',
+       opts:[
+         {t:'Design one option only: a real-time tracking system', ok:false, fb:'Design several alternatives \u2014 a single option limits your evaluation in the next step.'},
+         {t:'Design several: real-time scanning, process redesign, and added training', ok:true, fb:'Multiple alternatives mixing technology, process, and people give you real choices.'},
+         {t:'Keep manual entry but ask staff to try harder', ok:false, fb:'This ignores the root cause; effort alone will not fix a structural data-latency problem.'}
+       ]},
+      {name:'Evaluation & Choice',
+       scn:'<b>Step 3 \u2014 Evaluation & Choice.</b> Weigh cost, feasibility, and time \u2014 but one more factor decides whether a solution survives.',
+       q:'You have three designs. Besides cost and feasibility, which factor must you weigh?',
+       opts:[
+         {t:'The support of the employees and managers who must use it', ok:true, fb:'Without user and management support, even a technically sound solution will fail.'},
+         {t:'The brand of the hardware vendor', ok:false, fb:'Vendor branding is minor next to whether people will actually adopt the solution.'},
+         {t:'Whichever uses the newest technology', ok:false, fb:'Newest is not best \u2014 fit, cost, time, and people support matter far more.'}
+       ]},
+      {name:'Implementation',
+       scn:'<b>Step 4 \u2014 Implementation.</b> Build, test, train, and document \u2014 then measure the outcome and feed it back.',
+       q:'You have chosen real-time scanning plus training. What does proper implementation require?',
+       opts:[
+         {t:'Install the system and consider the job finished', ok:false, fb:'Problem solving is continuous \u2014 outcomes must be measured and fed back.'},
+         {t:'Roll it out, train staff, then measure results and adjust', ok:true, fb:'Implementation includes change management and continuous feedback, not a one-time install.'},
+         {t:'Skip training to save time', ok:false, fb:'Skipping training undermines adoption \u2014 the people dimension makes or breaks the solution.'}
+       ]}
+    ];
+    var cur = 0, answered = false;
+    function renderSteps(){
+      stepsEl.innerHTML = steps.map(function(s,i){
+        var cls = i<cur ? 'done' : (i===cur ? 'active' : '');
+        return '<div class="ps-step '+cls+'"><div class="pn">'+(i<cur?'\u2713':(i+1))+'</div><div class="pl">'+s.name+'</div></div>';
+      }).join('');
+    }
+    function renderBody(){
+      if(cur >= steps.length){
+        body.innerHTML = '<div class="ps-done"><div class="pd-ic">\uD83C\uDFC6</div><div class="pd-t">Problem solved \u2014 the right way</div><div class="pd-d">You worked through all four steps: identify, design, evaluate & choose, and implement. Remember \u2014 real problem solving is a continuous process, not a one-time event.</div><button class="btn" id="psRestart" style="margin-top:18px;">\u21BB Run again</button></div>';
+        var rb = document.getElementById('psRestart');
+        if(rb) rb.addEventListener('click', function(){ cur=0; renderSteps(); renderBody(); });
+        return;
+      }
+      answered = false;
+      var s = steps[cur];
+      body.innerHTML =
+        '<div class="ps-scn">'+s.scn+'</div>' +
+        '<div class="ps-q">'+s.q+'</div>' +
+        '<div class="ps-opts">' + s.opts.map(function(o,i){
+          return '<button class="ps-opt" data-i="'+i+'"><span class="ol">'+String.fromCharCode(65+i)+'</span><span>'+o.t+'</span></button>';
+        }).join('') + '</div>' +
+        '<div class="ps-fb" id="psFb"></div>';
+      var fbEl = document.getElementById('psFb');
+      body.querySelectorAll('.ps-opt').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if(answered) return; answered = true;
+          var i = parseInt(btn.getAttribute('data-i'),10);
+          var o = s.opts[i];
+          body.querySelectorAll('.ps-opt').forEach(function(b,bi){
+            if(s.opts[bi].ok) b.classList.add('correct');
+            else if(bi===i) b.classList.add('wrong');
+            else b.classList.add('dim');
+          });
+          fbEl.className = 'ps-fb show ' + (o.ok ? 'good' : 'info');
+          fbEl.innerHTML = (o.ok ? '\u2705 ' : '\u21AA ') + o.fb +
+            '<div style="margin-top:10px;"><button class="btn" id="psNext">'+(cur===steps.length-1 ? 'See result \u2192' : 'Next step \u2192')+'</button></div>';
+          var nx = document.getElementById('psNext');
+          if(nx) nx.addEventListener('click', function(){ cur++; renderSteps(); renderBody(); });
+        });
+      });
+    }
+    renderSteps(); renderBody();
+  }
+
+  /* ===================== TOOL 8: CAREER EXPLORER ===================== */
+  function initCar(){
+    var chart = document.getElementById('carChart');
+    var detail = document.getElementById('carDetail');
+    if(!chart || !detail) return;
+    var fields = [
+      {name:'Software Developers', pct:24, jobs:'302,500', skills:'Programming, systems analysis, databases, and translating business needs into working software.'},
+      {name:'Web Developers', pct:15, jobs:'24,400', skills:'Front-end and back-end development, UX, and an understanding of how systems serve customers online.'},
+      {name:'Information Systems', pct:13, jobs:'500,000+', skills:'Behavioral + technical literacy across the people, organization, and technology dimensions.'},
+      {name:'Finance', pct:12, jobs:'773,800', skills:'Financial modeling in spreadsheets, analytics tools, and often a co-major in information systems.'},
+      {name:'Accounting', pct:11, jobs:'1.4M', skills:'Databases, reporting systems, and networks to trace and audit online transactions.'},
+      {name:'Marketing', pct:10, jobs:'150,000+', skills:'CRM systems, large customer databases, and data-driven analysis of buyer behavior.'},
+      {name:'Management', pct:7, jobs:'807,300', skills:'Using systems to coordinate, decide, and lead \u2014 the largest occupational group of all.'}
+    ];
+    var max = 24;
+    function renderDetail(i){
+      var f = fields[i];
+      detail.innerHTML =
+        '<div class="crh">'+f.name+'</div>' +
+        '<div class="car-mini">' +
+          '<div class="car-mc"><div class="mn">+'+f.pct+'%</div><div class="ml">projected growth by 2026</div></div>' +
+          '<div class="car-mc"><div class="mn">'+f.jobs+'</div><div class="ml">new jobs expected</div></div>' +
+        '</div>' +
+        '<div class="car-skill"><div class="csh">Information systems skills</div><div class="csd">'+f.skills+'</div></div>';
+      chart.querySelectorAll('.car-rowb').forEach(function(r,ri){ r.classList.toggle('on', ri===i); });
+    }
+    chart.innerHTML = fields.map(function(f,i){
+      var w = Math.round(f.pct/max*100);
+      return '<div class="car-rowb" data-i="'+i+'"><div class="cname">'+f.name+'</div>' +
+        '<div class="car-track"><div class="car-fillb" data-w="'+w+'" style="width:0%;">+'+f.pct+'%</div></div></div>';
+    }).join('');
+    requestAnimationFrame(function(){
+      chart.querySelectorAll('.car-fillb').forEach(function(b,i){
+        setTimeout(function(){ b.style.width = b.getAttribute('data-w')+'%'; }, 90 + i*70);
+      });
+    });
+    chart.querySelectorAll('.car-rowb').forEach(function(r){
+      r.addEventListener('click', function(){ renderDetail(parseInt(r.getAttribute('data-i'),10)); });
+    });
+    renderDetail(2);
+  }
+
+  /* ===================== TOOL 9: AI & JOBS ===================== */
+  function initAIJ(){
+    var revealBtn = document.getElementById('aijReveal');
+    var status = document.getElementById('aijStatus');
+    var worry = document.getElementById('aijWorry');
+    var hope = document.getElementById('aijHope');
+    var worryCol = document.getElementById('aijWorryCol');
+    var hopeCol = document.getElementById('aijHopeCol');
+    if(!revealBtn || !worry || !hope) return;
+    var pairs = [
+      { worry:{src:'OECD \u00B7 32 countries', fig:'~14%', txt:'of jobs are at high risk of automation \u2014 about 66 million positions.'},
+        hope:{src:'Dun & Bradstreet', fig:'40%', txt:'of organizations are adding jobs because of AI; only 8% are cutting them.'} },
+      { worry:{src:'McKinsey & Company', fig:'375M', txt:'workers may need to switch occupational categories by 2030.'},
+        hope:{src:'McKinsey & Company', fig:'50M', txt:'entirely new jobs may be generated by AI by 2030.'} },
+      { worry:{src:'The broad concern', fig:'Routine', txt:'predictable, repeatable tasks are the most exposed to automation.'},
+        hope:{src:'The opportunity', fig:'New roles', txt:'AI creates demand for people who build, manage, and apply it to business problems.'} }
+    ];
+    var step = 0;
+    function findHTML(f){ return '<div class="aij-find"><div class="src">'+f.src+'</div><div class="fig">'+f.fig+'</div><div class="ftx">'+f.txt+'</div></div>'; }
+    revealBtn.addEventListener('click', function(){
+      if(step >= pairs.length){
+        step = 0; worry.innerHTML = ''; hope.innerHTML = '';
+        revealBtn.textContent = 'Reveal evidence \u2192';
+        status.innerHTML = 'The studies disagree. Reveal the evidence one finding at a time.';
+        return;
+      }
+      var p = pairs[step];
+      worry.insertAdjacentHTML('beforeend', findHTML(p.worry));
+      hope.insertAdjacentHTML('beforeend', findHTML(p.hope));
+      worryCol.classList.add('lit'); hopeCol.classList.add('lit');
+      setTimeout(function(){ worryCol.classList.remove('lit'); hopeCol.classList.remove('lit'); }, 420);
+      step++;
+      status.innerHTML = 'Finding ' + step + ' of ' + pairs.length + ' revealed.';
+      if(step >= pairs.length){
+        revealBtn.textContent = '\u21BB Start over';
+        status.innerHTML = '<b>All evidence in.</b> The data is genuinely mixed \u2014 now judge for yourself.';
+        worry.insertAdjacentHTML('beforeend', '<div class="aij-take"><b>The honest answer:</b> AI will displace some jobs and create others \u2014 the net effect depends on how people and firms adapt.</div>');
+      }
+    });
+  }
+
+  /* ===================== TOOL 10: UPS PACKAGE TRACKING ===================== */
+  function initUPS(){
+    var line = document.getElementById('upsLine');
+    var pkg = document.getElementById('upsPkg');
+    var status = document.getElementById('upsStatus');
+    var shipBtn = document.getElementById('upsShip');
+    if(!line || !pkg || !status || !shipBtn) return;
+    var nodes = [
+      {ic:'\uD83C\uDFF7\uFE0F', t:'Smart Label', d:'Scannable label created & printed'},
+      {ic:'\uD83D\uDCE6', t:'Pickup', d:'Package scanned at origin'},
+      {ic:'\uD83D\uDDA5\uFE0F', t:'Data Center', d:'Mahwah, NJ \u2014 tracking data uploaded'},
+      {ic:'\uD83D\uDDFA\uFE0F', t:'ORION Routing', d:'Most efficient route assigned'},
+      {ic:'\uD83D\uDE9A', t:'Out for Delivery', d:'Driver scans with DIAD handheld'},
+      {ic:'\uD83C\uDFE0', t:'Delivered', d:'Signature captured \u00B7 on web <60s'}
+    ];
+    var texts = [
+      'Smart label created \u2014 the package enters the UPS network.',
+      'Picked up and scanned at the origin facility.',
+      'Tracking data uploaded at the computer center.',
+      'ORION calculates the most efficient delivery route.',
+      'Out for delivery \u2014 the driver\u2019s DIAD has the route.',
+      'Delivered. Proof of delivery is on the web in under 60 seconds.'
+    ];
+    line.innerHTML = nodes.map(function(n,i){
+      return '<div class="ups-node" data-i="'+i+'"><div class="chk">\u2713</div><div class="ui">'+n.ic+'</div><div class="ut">'+n.t+'</div><div class="ud">'+n.d+'</div></div>';
+    }).join('');
+    var nodeEls = line.querySelectorAll('.ups-node');
+    var sttx = status.querySelector('.sttx');
+    var running = false;
+
+    function moveTo(i, instant){
+      var el = nodeEls[i];
+      var left = el.offsetLeft + el.offsetWidth/2 - pkg.offsetWidth/2;
+      if(instant){ pkg.style.transition = 'none'; pkg.style.left = left + 'px'; requestAnimationFrame(function(){ pkg.style.transition = ''; }); }
+      else { pkg.style.left = left + 'px'; }
+    }
+    function run(){
+      if(running) return; running = true; shipBtn.disabled = true;
+      nodeEls.forEach(function(n){ n.classList.remove('active','passed'); });
+      status.className = 'ups-status';
+      pkg.style.opacity = '1';
+      moveTo(0, true);
+      var i = 0;
+      function visit(){
+        if(i >= nodes.length){
+          status.className = 'ups-status done';
+          if(sttx) sttx.innerHTML = '<b>Delivered.</b> Input \u2192 processing \u2192 output, with data live on the web in seconds.';
+          running = false; shipBtn.disabled = false; return;
+        }
+        if(i>0){ nodeEls[i-1].classList.remove('active'); nodeEls[i-1].classList.add('passed'); }
+        nodeEls[i].classList.add('active');
+        moveTo(i, false);
+        status.className = 'ups-status';
+        if(sttx) sttx.innerHTML = texts[i];
+        i++; setTimeout(visit, 950);
+      }
+      visit();
+    }
+    shipBtn.addEventListener('click', run);
+    moveTo(0, true);
+    pkg.style.opacity = '0';
+    window.addEventListener('resize', function(){ if(!running) moveTo(0, true); });
+  }
+
+  /* ===================== TOOL 11: KNOWLEDGE CHECK QUIZ ===================== */
+  function initQuiz(){
+    var prog = document.getElementById('quizProg');
+    var body = document.getElementById('quizBody');
+    var foot = document.getElementById('quizFoot');
+    var result = document.getElementById('quizResult');
+    if(!prog || !body || !foot || !result) return;
+    var qs = [
+      {q:'Which best defines an information system?', opts:['Just the computer hardware a firm owns','Interrelated components that collect, process, store & distribute information','A single software program','The internet'], a:1, e:'An IS is a set of interrelated components \u2014 not just hardware or one program.'},
+      {q:'What is the difference between data and information?', opts:['They are the same thing','Information is raw; data is processed','Data are raw facts; information is data shaped into a useful form','Data is digital; information is on paper'], a:2, e:'Data are raw facts; information is data organized into a meaningful, useful form.'},
+      {q:'Which is NOT one of the three activities that produce information?', opts:['Input','Processing','Output','Marketing'], a:3, e:'The three activities are input, processing, and output \u2014 plus feedback.'},
+      {q:'The three dimensions of an information system are:', opts:['Hardware, software, and data','Organizations, people, and technology','Input, processing, and output','Cost, speed, and quality'], a:1, e:'Every IS has organizational, people, and technology dimensions.'},
+      {q:'Which is one of the six strategic business objectives of systems?', opts:['Operational excellence','Lower employee morale','Avoiding all regulation','Eliminating all competition'], a:0, e:'The six include operational excellence, new products, intimacy, decisions, advantage, and survival.'},
+      {q:'In the four-step problem-solving method, which comes FIRST?', opts:['Implementation','Solution design','Problem identification','Evaluation & choice'], a:2, e:'Identify the problem and its causes before designing or choosing a solution.'},
+      {q:'Walmart\u2019s Retail Link system is a classic example of which objective?', opts:['Survival','Operational excellence','New business models','Customer intimacy'], a:1, e:'Retail Link drives efficiency and profitability \u2014 operational excellence.'},
+      {q:'Why is problem solving described as a continuous process?', opts:['Because computers are slow','Because chosen solutions can fail or stop fitting as problems change','Because managers enjoy meetings','Because it is required by law'], a:1, e:'Solutions can fail or partly work, and problems change \u2014 so feedback and adjustment continue.'}
+    ];
+    var cur = 0, score = 0, answered = false;
+    function renderProg(){
+      prog.innerHTML = qs.map(function(_,i){
+        var cls = i<cur ? (qs[i]._wrong ? 'wrongd' : 'done') : (i===cur ? 'cur' : '');
+        return '<div class="quiz-pdot '+cls+'"></div>';
+      }).join('');
+    }
+    function renderQ(){
+      answered = false;
+      var item = qs[cur];
+      body.innerHTML =
+        '<div class="quiz-qn">Question '+(cur+1)+' of '+qs.length+'</div>' +
+        '<div class="quiz-q">'+item.q+'</div>' +
+        '<div class="quiz-opts">' + item.opts.map(function(o,i){
+          return '<button class="quiz-opt" data-i="'+i+'"><span class="ql">'+String.fromCharCode(65+i)+'</span><span>'+o+'</span></button>';
+        }).join('') + '</div>' +
+        '<div class="quiz-exp" id="quizExp"></div>';
+      foot.innerHTML = '<div class="quiz-score">Score: <b>'+score+'</b> / '+qs.length+'</div>';
+      var exp = document.getElementById('quizExp');
+      body.querySelectorAll('.quiz-opt').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if(answered) return; answered = true;
+          var i = parseInt(btn.getAttribute('data-i'),10);
+          var correct = (i===item.a);
+          if(correct) score++; else qs[cur]._wrong = true;
+          body.querySelectorAll('.quiz-opt').forEach(function(b,bi){
+            if(bi===item.a) b.classList.add('correct');
+            else if(bi===i) b.classList.add('wrong');
+            else b.classList.add('dim');
+          });
+          exp.className = 'quiz-exp show';
+          exp.innerHTML = (correct ? '\u2705 <b>Correct.</b> ' : '\u274C <b>Not quite.</b> ') + item.e;
+          foot.innerHTML = '<div class="quiz-score">Score: <b>'+score+'</b> / '+qs.length+'</div>' +
+            '<button class="btn" id="quizNext">'+(cur===qs.length-1 ? 'See results \u2192' : 'Next \u2192')+'</button>';
+          renderProg();
+          var nx = document.getElementById('quizNext');
+          if(nx) nx.addEventListener('click', function(){
+            if(cur===qs.length-1) showResult();
+            else { cur++; renderProg(); renderQ(); }
+          });
+        });
+      });
+      renderProg();
+    }
+    function showResult(){
+      var pct = Math.round(score/qs.length*100);
+      var color = pct>=80 ? 'var(--success)' : (pct>=50 ? 'var(--gold-deep)' : 'var(--alert)');
+      var title = pct>=80 ? 'Excellent!' : (pct>=50 ? 'Good effort!' : 'Keep studying!');
+      var msg = pct>=80 ? 'You have a strong grasp of Chapter 1\u2019s core concepts.'
+              : (pct>=50 ? 'A solid start \u2014 review the missed concepts and try again.'
+              : 'Revisit the chapter\u2019s key ideas and run the demo again to reinforce them.');
+      result.innerHTML =
+        '<div class="quiz-ring" style="background:conic-gradient('+color+' '+pct+'%, var(--line) 0);">' +
+          '<div class="rn">'+pct+'%</div><div class="rl">'+score+' / '+qs.length+' correct</div>' +
+        '</div>' +
+        '<div class="quiz-rt">'+title+'</div>' +
+        '<div class="quiz-rd">'+msg+'</div>' +
+        '<button class="btn" id="quizAgain" style="margin-top:22px;">\u21BB Try again</button>';
+      result.classList.add('show');
+      var ag = document.getElementById('quizAgain');
+      if(ag) ag.addEventListener('click', function(){
+        cur=0; score=0; answered=false;
+        qs.forEach(function(q){ delete q._wrong; });
+        result.classList.remove('show');
+        renderProg(); renderQ();
+      });
+    }
+    renderQ();
+  }
+
+  /* ===================== BOOT ===================== */
+  var booted = false;
+  function boot(){
+    if(booted) return; booted = true;
+    fit();
+    show(0);
+    [initPCL, initGlob, initObj, initDX, initIPO, initPOT, initPS, initCar, initAIJ, initUPS, initQuiz].forEach(function(fn){
+      try { fn(); } catch(err){ if(window.console) console.error(err); }
+    });
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', boot); }
+  else { boot(); }
+  window.addEventListener('load', function(){ boot(); fit(); });
+})();
+
+</script>
+</body>
+</html>
